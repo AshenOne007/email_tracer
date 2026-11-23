@@ -1,0 +1,3138 @@
+Delivered-To: testuser@example.com
+Received: by 2002:a05:7109:e112:10b0:5eb:4707:e121 with SMTP id td18-n1csp2741203gdc;
+        Fri, 30 Oct 2026 13:54:20 -0700 (PDT)
+X-Received: by 2002:a17:90b:528d:b0:3a0:eec6:b065 with SMTP id 98e67ed59e1d1-3ae896d8027mr1880236a91.13.1793393659763;
+        Fri, 30 Oct 2026 13:54:19 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1793393659; cv=none;
+        d=google.com; s=arc-20260327;
+        b=csHxhje4ruUlPr6cM1NwMRJTPRRWn4jYocPRu2ID3T/vAcDJ08kjFQDJ9Qg8hiijhe
+         LpR4oYC/h94xzvw2yMdpuSqcp2qgHtI9NCXyMAgj6lkaxDu1RRFrkn4FhOrzsTb6/9ZZ
+         h8ZVDXOrhlk7sk0KA4x75iCSTdi9wWW449EHSb4iiaXKAXHfCg/KHHmpd06ELUeKHOQU
+         lv5y+2QXluJ0mNAz1Ni8luK2jFT+CxblebMy++tJhMYqAkkGdoRoaUXMDW5ET5YF7lOz
+         fJsaV13km3HCl09c8FlPQ+78jqFUG7nsrdACu9QavBhRrSneKBfjcZrjXKjx5Vyg0QE4
+         Svgg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=list-unsubscribe:list-unsubscribe-post:mime-version:subject
+         :message-id:to:reply-to:from:date:dkim-signature:dkim-signature;
+        bh=w5a9PCZqwFbPb8H+wJX0bdqFAFI1GjVv1ySF5lNRLz0=;
+        fh=uVBfWriaVZczWMVuB1CtJ6s6GAcvd8IG6Ilkv2dp+BY=;
+        b=LjDJqQuWmC3tbP62FJh/dZXqEH+5qNLgr5aKsbTir1SoESW9VtRucdbyGWsz+3Rnx4
+         jW2Muyy6/gRj3YEbscFlRWcl2c5G+5U5PQEJnvXgD1RC9pphfI86XnKAYg5myg0FObPU
+         vZwiLIRrfbueJtQY70kDiXlV8V4FphEhajjwWVHeAe8C0S9WrwSuto9HdG1se5mUYWmB
+         mB+7kCa/1BqGsZzdpILF8B3h52LkWb73FRAKfDvNqy6GaaqmcGXewAHT03Qy5fCnkYH/
+         ycsF2ycHbnxv5YROYOaSChluA7MTJpTrcKSy2sEKO8oWsHrwXyE68fk+Cg0hQCrktjaD
+         KSug==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@nvidia.com header.s=m1 header.b=F11N9KT6;
+       dkim=pass header.i=@mktdns.com header.s=m1 header.b=ieOQLv3M;
+       spf=pass (google.com: domain of 156-ofn-742.0.1563094.0.0.231458.9.730337111-9@em-sj-77.mktomail.com designates 192.28.149.44 as permitted sender) smtp.mailfrom=156-OFN-742.0.1563094.0.0.231458.9.730337111-9@em-sj-77.mktomail.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=nvidia.com
+Return-Path: <156-OFN-742.0.1563094.0.0.231458.9.730337111-9@em-sj-77.mktomail.com>
+Received: from b2bbounce3.nvidia.com (b2bbounce3.nvidia.com. [192.28.149.44])
+        by mx.google.com with ESMTPS id 98e67ed59e1d1-3ae84af5b40si8893184a91.21.2026.10.30.13.54.19
+        for <testuser@example.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 30 Oct 2026 13:54:19 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 156-ofn-742.0.1563094.0.0.231458.9.730337111-9@em-sj-77.mktomail.com designates 192.28.149.44 as permitted sender) client-ip=192.28.149.44;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@nvidia.com header.s=m1 header.b=F11N9KT6;
+       dkim=pass header.i=@mktdns.com header.s=m1 header.b=ieOQLv3M;
+       spf=pass (google.com: domain of 156-ofn-742.0.1563094.0.0.231458.9.730337111-9@em-sj-77.mktomail.com designates 192.28.149.44 as permitted sender) smtp.mailfrom=156-OFN-742.0.1563094.0.0.231458.9.730337111-9@em-sj-77.mktomail.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=nvidia.com
+X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoicHVuZWV0Lm1hcmF2aS5jczIzQGdnaXRzLm5ldCJ
+	9
+Received: from marketo-platform--email-sender-prod-batch-cluster-5796555cnxpmp (54.212.167.17)
+  by or2-prod2-kumo-mta-i-0f0a3c6d5b041bb02 (KumoMTA 10.186.211.182) 
+  with ESMTP id 12d5efbed4a411f19caf06ffd68c0d1f for <testuser@example.com>;
+  Fri, 30 Oct 2026 20:54:18 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1793393658;
+	s=m1; d=nvidia.com; i=@nvidia.com;
+	h=List-Unsubscribe:List-Unsubscribe-Post:Content-Type:MIME-Version:Subject:To:From:Date;
+	bh=w5a9PCZqwFbPb8H+wJX0bdqFAFI1GjVv1ySF5lNRLz0=;
+	b=F11N9KT67K8TX6rMAj+HVQu8UN1MqYBvB9IXPilscWWrY/oUTGKdTiaUZOejyBIv
+	WISAWu3rJRdh1Q9OrawmyjZ9A8n1DPykctggzEUKaqJwWzpzgnL5GpuGqzpl5ehzxeM
+	JpyEhkj0rest+690F7UuWhs2yaByz4sepKOdvXn4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1793393658;
+	s=m1; d=mktdns.com; i=@mktdns.com;
+	h=List-Unsubscribe:List-Unsubscribe-Post:Content-Type:MIME-Version:Subject:To:From:Date;
+	bh=w5a9PCZqwFbPb8H+wJX0bdqFAFI1GjVv1ySF5lNRLz0=;
+	b=ieOQLv3MxjVT1gDXBQ6DHT1KAo9/hWzwljgG5WdvN+ETX+kcP31rXWJn6gGRuwGk
+	WOvdlIsBEbkqlLSiayzUupGtib7wXbyl/4tM52Uhpmbbswh5tqKrT00hyH4PgSy3kGR
+	2nia1D6uXe47ZFMAzforRqrKuCs+abXUXtbScbMk=
+Date: Fri, 30 Oct 2026 15:54:18 -0500 (CDT)
+From: NVIDIA <news@nvidia.com>
+Reply-To: news@nvidia.com
+To: testuser@example.com
+Message-ID: <1359142609.630098.1793393658043@marketo-platform--email-sender-prod-batch-cluster-5796555cnxpmp>
+Subject: =?UTF-8?Q?AI_in_action:_This_month=E2=80=99s_news_from_NVIDIA?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_630097_1620184834.1793393658041"
+X-Binding: bg-sjd-44
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://go.nvidianews.com/u/MTU2LU9GTi03NDIAAAGlLZA4mltkABwz7OQSt2ubTm2TD6psjxeVuFjDQXHD766v0JjRbE7QsKOub_AZ0D62RfhX8bg=?emailAddress=MTU2LU9GTi03NDIAAAGlLZA4mCykgdJ3TfObG7FD6GfRZjTw0WKyftDNxo32aCmJ78bUcTMg67yHGjarKT9ig03h33a950nYIGkZ>, <mailto:JRXF6QT2G42DGMKHOZEHESSMKFSVU5SMINMDCVBYPJ3UKZZRORXVKM3KHFQXQVSFIZCVSPI=.1563094.231458.9@unsub-sj.mktomail.com>
+X-MarketoID: 156-OFN-742:0:179466:939748:3477557:231458:9:1563094:730337111-9
+X-PVIQ: mkto-156OFN742-000001-000001-563094
+X-Mailfrom: 156-OFN-742.0.1563094.0.0.231458.9.730337111-9@em-sj-77.mktomail.com
+X-MktArchive: false
+X-MSYS-API: {"options":{"open_tracking":false,"click_tracking":false}}
+X-MktMailDKIM: true
+
+------=_Part_630097_1620184834.1793393658041
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Explore the GTC Washington, D.C. catalog for sessions on open models, agent=
+ic AI, and robotics.
+<div align=3D"center" bgcolor=3D"${MFGModuleColor}" class=3D"mktoImg" id=3D=
+"Banner1280" mktoname=3D"Banner 680" mktolockimgsize=3D"true"><a href=3D "h=
+ttps://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mc6PjKwEKyw6CIFfPtQKQAyvZO=
+QaEG2_n3CooKBYoE6OUNE3FeYPDeoigeyaO1FLiZU=3D" target=3D"_blank" ><img align=
+=3D"center" alt=3D"NVIDIA" border=3D"0" class=3D"em_full_img" height=3D"aut=
+o" src=3D"https://info.nvidia.com/rs/156-OFN-742/images/4055000-siggraph-25=
+-email-header-1360x300.jpg" width=3D"680" style=3D"max-width: 680px;"></a><=
+/div>
+October 2026 News
+<div class=3D"mktoImg" id=3D"Module13Imagefe4c2892-4db5-4ee5-93ac-81edeaf5c=
+d4c" mktoname=3D"Module 13 Image" width=3D"100%" mktolockimgsize=3D"false" =
+mktolockimgstyle=3D"true"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi0=
+3NDIAAAGlLZA4mc6PjKwEKyw6CIFfPtQKQAyvZOQaEG2_n3CooKBYoE6OUNE3FeYPDeoigeyaO1=
+FLiZU=3D" target=3D"_blank" ><img src=3D"https://info.nvidia.com/rs/156-OFN=
+-742/images/fc-m1-1026-enterprise-newsletter-nala.jpg?version=3D0" width=3D=
+"205" height=3D"205" class=3D"image-70-percent" style=3D"margin: 0; padding=
+: 0; display: block; border: 0px; outline: none; max-width: 100%; height:au=
+to;"></a></div>
+The GTC Washington, D.C. Session Catalog Is Now Open
+Dig into the GTC Washington, D.C. session catalog for the latest advances i=
+n NVIDIA CUDA=E2=84=A2 and accelerated libraries, open models, agentic AI, =
+physical AI and robotics, and AI for science.
+<a class=3D"button" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGl=
+LZA4mc6PjKwEKyw6CIFfPtQKQAyvZOQaEG2_n3CooKBYoE6OUNE3FeYPDeoigeyaO1FLiZU=3D"=
+ style=3D"display: inline-block; text-decoration: none; color: #000000; bor=
+der: 0 solid #76b900; padding: 10px 12px 10px 12px;" target=3D"_blank" >Exp=
+lore the Catalog </a>
+
+<div class=3D"mktoImg" id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801f=
+bf5" mktoname=3D"Module 8B Image" width=3D"100%" mktolockimgsize=3D"false" =
+mktolockimgstyle=3D"true"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi0=
+3NDIAAAGlLZA4mr4srjaYY0bIWf9LNOOECK-gIXbQ1CPW9GnEr03ZfJKaFiEeVM7rkWU4xy3d-p=
+DmTko=3D" ><img src=3D"https://info.nvidia.com/rs/nvidia/images/sim-m1-1026=
+-enterprise-newsletter.jpg" width=3D"294" height=3D"166" class=3D"image-70-=
+percent" style=3D"margin: 0; padding: 0; display: block; border: 0px; outli=
+ne: none; max-width: 100%; height:auto;"></a>
+Astra in Simulation With NVIDIA Omniverse Libraries
+A rolling look at what developers are building with OpenAI GPT&#8209;6 Astr=
+a and NVIDIA Omniverse&trade; libraries.
+
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mr=
+4srjaYY0bIWf9LNOOECK-gIXbQ1CPW9GnEr03ZfJKaFiEeVM7rkWU4xy3d-pDmTko=3D"  targ=
+et=3D"_blank" >Read Blog <span style=3D"color: #76b900;" class=3D"greenlink=
+">=E2=9D=AF</span></a>
+
+Latest News and Resources
+
+<div class=3D"mktoImg" id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801f=
+bf5" mktoname=3D"Module 8B Image" width=3D"100%" mktolockimgsize=3D"false" =
+mktolockimgstyle=3D"true"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi0=
+3NDIAAAGlLZA4mtzCtGFvAP2d7P8cUJa8z0izdpFQ0xXWdLU_7bL30QdBPpv8jkjMcuRMU6gH66=
+OpCLk=3D" ><img src=3D"https://info.nvidia.com/rs/nvidia/images/aec-m1-1026=
+-enterprise-newsletter.jpg" width=3D"294" height=3D"166" class=3D"image-70-=
+percent" style=3D"margin: 0; padding: 0; display: block; border: 0px; outli=
+ne: none; max-width: 100%; height:auto;"></a>
+Engineer the Next Generation of AI Factories
+Watch Schneider Electric and NVIDIA&#39;s GTC Berlin session on demand to l=
+earn about engineering AI factories, from electrical grids to computing inf=
+rastructure.
+
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mt=
+zCtGFvAP2d7P8cUJa8z0izdpFQ0xXWdLU_7bL30QdBPpv8jkjMcuRMU6gH66OpCLk=3D"  targ=
+et=3D"_blank" >Watch On Demand <span style=3D"color: #76b900;" class=3D"gre=
+enlink">=E2=9D=AF</span></a>
+<div class=3D"mktoImg" id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801f=
+bf5" mktoname=3D"Module 8B Image" width=3D"100%" mktolockimgsize=3D"false" =
+mktolockimgstyle=3D"true"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi0=
+3NDIAAAGlLZA4mZ0K2Ky0buZblxLt6bpmshkFFf9_5-hg7Br0Vhqc3F7iPL-1CF8lcolbMIpZFE=
+mpmKg=3D" ><img src=3D"https://info.nvidia.com/rs/nvidia/images/aec-m2-1026=
+-enterprise-newsletter.jpg" width=3D"294" height=3D"166" class=3D"image-70-=
+percent" style=3D"margin: 0; padding: 0; display: block; border: 0px; outli=
+ne: none; max-width: 100%; height:auto;"></a>
+Prepare 3D Worlds for Reliable Simulation
+Learn how SimReady and OpenUSD assets bring semantics, scale, materials, an=
+d physics into 3D worlds prepared for simulation.
+
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mZ=
+0K2Ky0buZblxLt6bpmshkFFf9_5-hg7Br0Vhqc3F7iPL-1CF8lcolbMIpZFEmpmKg=3D"  targ=
+et=3D"_blank" >Watch Now <span style=3D"color: #76b900;" class=3D"greenlink=
+">=E2=9D=AF</span></a>
+
+<div class=3D"mktoImg" id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801f=
+bf5" mktoname=3D"Module 8B Image" width=3D"100%" mktolockimgsize=3D"false" =
+mktolockimgstyle=3D"true"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi0=
+3NDIAAAGlLZA4mfvqsgCDfbqWm-YiYj0Ophd_6XdJrePLmFRse7uEQgwTX8dyBV3zr6VB58Ebcu=
+qM_qw=3D" target=3D"_blank" ><img src=3D"https://info.nvidia.com/rs/nvidia/=
+images/agtp-m1-1026-enterprise-newsletter.png" width=3D"294" height=3D"166"=
+ class=3D"image-70-percent" style=3D"margin: 0; padding: 0; display: block;=
+ border: 0px; outline: none; max-width: 100%; height:auto;"></a>
+Fine&#8209;Tuning NVIDIA Nemotron for Saudi Arabic Dialects, With a Path to=
+ Other Languages
+See how fine&#8209;tuning NVIDIA Nemotron&trade; 3.5 ASR cut word error rat=
+e on Najdi and Hijazi Saudi Arabic from 55% to 30%, and learn how to adapt =
+it for other dialects and languages.
+
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mf=
+vqsgCDfbqWm-YiYj0Ophd_6XdJrePLmFRse7uEQgwTX8dyBV3zr6VB58EbcuqM_qw=3D" targe=
+t=3D"_blank" >Read Blog <span style=3D"color: #76b900;" class=3D"greenlink"=
+>=E2=9D=AF</span></a>
+<div class=3D"mktoImg" id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801f=
+bf5" mktoname=3D"Module 8B Image" width=3D"100%" mktolockimgsize=3D"false" =
+mktolockimgstyle=3D"true"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi0=
+3NDIAAAGlLZA4mmdK4koFSs71QfY5q3pBsr1WjRTZOE7c4pKvVuJiNDzWK61q2jm3m1hzdmCHSe=
+YOxb8=3D" target=3D"_blank" ><img src=3D"https://info.nvidia.com/rs/nvidia/=
+images/agtp-m2-1026-enterprise-newsletter.png" width=3D"294" height=3D"166"=
+ class=3D"image-70-percent" style=3D"margin: 0; padding: 0; display: block;=
+ border: 0px; outline: none; max-width: 100%; height:auto;"></a>
+Join the Nebius AI Builder Program
+Build with open models in the free Nebius AI Builder Program. Get credits, =
+runnable examples, and expert office hours, plus a hands&#8209;on agentic A=
+I course from Nebius Academy developed with NVIDIA.
+
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mm=
+dK4koFSs71QfY5q3pBsr1WjRTZOE7c4pKvVuJiNDzWK61q2jm3m1hzdmCHSeYOxb8=3D" targe=
+t=3D"_blank" >Learn More <span style=3D"color: #76b900;" class=3D"greenlink=
+">=E2=9D=AF</span></a>
+
+<div class=3D"mktoImg" id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801f=
+bf5" mktoname=3D"Module 8B Image" width=3D"100%" mktolockimgsize=3D"false" =
+mktolockimgstyle=3D"true"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi0=
+3NDIAAAGlLZA4mq1qi-rUmWz8o0au_LqVpz3ARFvnk7ZuYiLPMTDhFAxIQI7mDqWRanlP6CVUqu=
+fNxzw=3D" target=3D"_blank" ><img src=3D"https://info.nvidia.com/rs/nvidia/=
+images/agtp-m3-1026-enterprise-newsletter.png" width=3D"294" height=3D"166"=
+ class=3D"image-70-percent" style=3D"margin: 0; padding: 0; display: block;=
+ border: 0px; outline: none; max-width: 100%; height:auto;"></a>
+New From NVIDIA Training: Open Source Courses
+Explore complete, freely available courses in AI and accelerated computing,=
+ with open source materials you can use, modify, and adapt for self&#8209;s=
+tudy, classroom instruction, team training, or developer communities.
+
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mq=
+1qi-rUmWz8o0au_LqVpz3ARFvnk7ZuYiLPMTDhFAxIQI7mDqWRanlP6CVUqufNxzw=3D" targe=
+t=3D"_blank" >Explore Open Source Courses <span style=3D"color: #76b900;" c=
+lass=3D"greenlink">=E2=9D=AF</span></a>
+<div class=3D"mktoImg" id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801f=
+bf5" mktoname=3D"Module 8B Image" width=3D"100%" mktolockimgsize=3D"false" =
+mktolockimgstyle=3D"true"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi0=
+3NDIAAAGlLZA4muDZINxj9r9A0NTGtO_5lhYIy9v8aaDvQ3556VrBMIT7j5ix8wpF34tEWurfRx=
+PhIc8=3D" target=3D"_blank" ><img src=3D"https://info.nvidia.com/rs/nvidia/=
+images/agtp-m4-1026-enterprise-newsletter.jpg" width=3D"294" height=3D"166"=
+ class=3D"image-70-percent" style=3D"margin: 0; padding: 0; display: block;=
+ border: 0px; outline: none; max-width: 100%; height:auto;"></a>
+NVIDIA RTX Spark Is Here
+Build AI locally, bring your creative ideas to life, and take your favorite=
+ games along with NVIDIA RTX Spark&trade;. A new beginning for Windows PCs.
+
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mu=
+DZINxj9r9A0NTGtO_5lhYIy9v8aaDvQ3556VrBMIT7j5ix8wpF34tEWurfRxPhIc8=3D" targe=
+t=3D"_blank" >Explore Laptops <span style=3D"color: #76b900;" class=3D"gree=
+nlink">=E2=9D=AF</span></a>
+
+<a class=3D"chevron" style=3D"text-decoration: none; color: #ffffff; font-w=
+eight: bold; font-size: 18px;" href=3D "https://go.nvidianews.com/MTU2LU9GT=
+i03NDIAAAGlLZA4m-Hj7xBAViNxJ8qs6zBPJW4eFkH6Zyv0_79jQA6N4Ol0bue6Fm5EwtZiIucA=
+steE-D0=3D" target=3D"_blank" >Simplify the deployment of generative AI wit=
+h NVIDIA NIM. Try Now <span style=3D"color: #76b900;" class=3D"greenlink">=
+=E2=9D=AF</span></a>
+
+You are receiving this email because you are subscribed to enterprise email=
+s.
+Privacy Center <https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mcRN2_wkA=
+Dc7y8Q1FkFGJ3j9IpLD6MUAts20v_jG1R4TW0-RsZrca6icLLYvUG20tUk=3D> | Manage Pre=
+ferences or Unsubscribe <https://go.nvidianews.com/dc/MTU2LU9GTi03NDIAAAGlL=
+ZA4tsHs0kDiPAq4ENuswkn2pfXz66-Us16IWC8SXGq7poWGeNJ63Z2Xu0Jn4DE6kckQXFLsiCJw=
+UtIyhj7tFl48bMF6wIqsXJn6j2U8H55yXSBL5YumZw847DgywT3WZr2JRcC_atGpLZj7W8RGxlL=
+mRCUOcZJflvjEF1j0zyfyv6UkKzZD7PhMIYCIvL2mH9__WZfi9EuK6azqmL9AhoY2j9TErvPat0=
+BoWq-okKMH8NfJ7o0JIrAAFU5gYftE-Ago6npvDptyCSEk7WBkjyQrepObvGJSqfJpFK2_zH4Op=
+ePstqjj1XHX7BAWjtIHZVta9qgF0SFodeISulM=3D/MTU2LU9GTi03NDIAAAGlLZA4mncg5J9NU=
+wGl8UTjXXOLp6JqCxkF1hnyXS_1OXBubkli1BlB-9dbKJfbdnG_fSf4dh4=3D> | Contact Us=
+ <https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mTLr6ZfP5k-eTeKkHNgKKSq=
+QpNtQ67Yx5dlr0deo9TL7CLxP5B_Z4e_Ke9M9_DvQAdE=3D> | View Online <[[https://g=
+o.nvidianews.com/v/MTU2LU9GTi03NDIAAAGlLZA4mkhIVFuhYL1NCX-UvWDZQdZUfB_kfMWe=
+Y4opWhC4gpTockSDgEOI8VrNp0YAvy0-sR0=3D]]>
+
+
+
+
+
+=C2=A9 2020 NVIDIA Corporation. All rights reserved.
+
+
+NVIDIA Corporation, 2788 San Tomas Expressway, Santa Clara, CA 95051.
+
+
+
+-
+
+------=_Part_630097_1620184834.1793393658041
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html dir=3D"" lang=3D"" xmlns:o=3D"urn:schemas-microsoft-com:office:office=
+" xmlns:v=3D"urn:schemas-microsoft-com:vml">
+<head>=20
+<!-- mkto variables start -->                                              =
+                             =20
+<!-- mkto variables end -->=20
+<title>NVIDIA</title>=20
+<meta content=3D"text/html; charset=3Dutf-8" http-equiv=3D"Content-Type">=
+=20
+<meta content=3D"IE=3Dedge" http-equiv=3D"X-UA-Compatible">=20
+<meta content=3D"width=3Ddevice-width, initial-scale=3D1.0" name=3D"viewpor=
+t">=20
+<meta content=3D"telephone=3Dno" name=3D"format-detection">=20
+<meta name=3D"color-scheme" content=3D"light dark">=20
+<meta name=3D"supported-color-schemes" content=3D"light dark">=20
+<!-- Style Starts -->=20
+<style type=3D"text/css">
+         @import url('https://fonts.googleapis.com/css2?family=3DHeebo&disp=
+lay=3Dswap');
+         @import url('https://fonts.googleapis.com/css2?family=3DNoto+Sans&=
+display=3Dswap');
+         @font-face {
+         font-family: 'NVIDIAsans';
+         font-style: normal;
+         font-weight: 400;
+         src: url(https://images.nvidia.com/etc/designs/nvidiaGDC/clientlib=
+s_base/fonts/nvidia-sans/GLOBAL/NVIDIASans_W_Rg.woff2) format('woff2') ;
+         }
+         @font-face {
+         font-family:'NVIDIAsans';
+         font-style: normal;
+         font-weight: 500;
+         src: local('NVIDIAsans-Medium'),
+         src: url(https://images.nvidia.com/etc/designs/nvidiaGDC/clientlib=
+s_base/fonts/nvidia-sans/GLOBAL/NVIDIASans_W_Md.woff2) format('woff2');
+         }
+         @font-face {
+         font-family: 'NVIDIAsans';
+         font-style: normal;
+         font-weight: 700;
+         src: local('NVIDIAsans-Bold'),
+         src: url(https://images.nvidia.com/etc/designs/nvidiaGDC/clientlib=
+s_base/fonts/nvidia-sans/GLOBAL/NVIDIASans_W_Bd.woff2) format('woff2');
+         }
+         html {
+         width: 100%;
+         }
+         #body {
+         margin: 0px !important;
+         padding: 0px !important;
+         -webkit-text-size-adjust: none !important;
+         -ms-text-size-adjust: 100% !important;
+         -webkit-font-smoothing: antialiased !important;
+         }
+         img {
+         border: 0 !important;
+         outline: none !important;
+         }
+         table {
+         border-collapse: collapse;
+         mso-table-lspace: 0px;
+         mso-table-rspace: 0px;
+         }
+         td, a, span {
+         border-collapse: collapse;
+         }
+         /*.ExternalClass * {
+         line-height: 100%;
+         }
+         .em_defaultlink a {
+         color: inherit !important;
+         text-decoration: none !important;
+         font-weight: 700;
+         }
+         */
+      </style>=20
+<style>
+         @media only screen and (min-width: 480px)
+         {
+         .hide-on-mobile {
+         display:block !important;
+         }
+         .hide-on-desktop {
+         display:none !important;
+         }
+         }
+         .hide-on-desktop {
+         display:block;
+         }
+         .hide-on-mobile {
+         display:none;
+         }
+         @media only screen and (max-width: 679px) {
+         .em_mobile_stack {
+         display: block !important;
+         width: 100% !important;
+         min-width: 100% !important;
+         max-width: 100% !important;
+         }
+         .em_mobile_hide {
+         display: none !important;
+         width: 0 !important;
+         max-height: 0 !important;
+         overflow: hidden !important;
+         }
+         .desktop_image_column_height {
+         height: auto !important;
+         max-height: none !important;
+         }
+         .desktop_image_column_height img {
+         height: auto !important;
+         max-height: none !important;
+         }
+         }
+      </style>=20
+<style>
+         @media only screen and (min-width:375px) and (max-device-width:678=
+px) and (orientation: portrait) {
+         table, td, span, p, div, a {
+         font-family:'NVIDIAsans', Arial, Helvetica, Sans-Serif !important;
+         }
+         .mktoContainer {
+         border: 1px #cccccc solid;
+         padding: 0px !important;
+         }
+         .em_main_table, .em_wrapper {
+         width: 100% !important;
+         min-width: 100% !important;
+         }
+         .em_100_height_mobile {
+         height: 100% !important;
+         min-height: 100% !important;
+         }
+         .gtcmobileapple {
+         padding-right: 0px !important;
+         width: 60% !important;
+         height: auto;
+         max-width: 60% !important;
+         min-width: 60% !important;
+         margin-right: auto;
+         margin-left: auto;
+         }
+         .gtcmobilecontainer {
+         text-align: center !important;
+         }
+         .gtcmobileapplink {
+         float: none !important;
+         }
+         .gtcmobileappwrapper {
+         padding: 10px 0px 25px 0px !important;
+         }
+         .gtcmobileandroid {
+         padding-left: 0px !important;
+         width: 60% !important;
+         height: auto;
+         max-width: 60% !important;
+         min-width: 60% !important;
+         margin-right: auto;
+         margin-left: auto;
+         }
+         .aisummitindiaheaderpadding {
+         padding-left: 16px;
+         }
+         .aisummitindiaheaderalign {
+         text-align: center;
+         text-align: -webkit-center !important;
+         }
+         .image-100-percent {
+         width: 100% !important;
+         height: auto;
+         max-width: 100% !important;
+         min-width: 100% !important;
+         }
+         .image-95-percent {
+         width: 95% !important;
+         height: auto;
+         max-width: 95% !important;
+         min-width: 95% !important;
+         }
+         .image-90-percent {
+         width: 90% !important;
+         height: auto;
+         max-width: 90% !important;
+         min-width: 90% !important;
+         }
+         .image-85-percent {
+         width: 85% !important;
+         height: auto;
+         max-width: 85% !important;
+         min-width: 85% !important;
+         }
+         .image-80-percent {
+         width: 80% !important;
+         height: auto;
+         max-width: 80% !important;
+         min-width: 80% !important;
+         }
+         .image-75-percent {
+         width: 75% !important;
+         height: auto;
+         max-width: 75% !important;
+         min-width: 75% !important;
+         }
+         .image-70-percent1 {
+         width: 70% !important;
+         height: auto;
+         max-width: 70% !important;
+         min-width: 70% !important;
+         }
+         .image-70-percent {
+         width: 90% !important;
+         height: auto;
+         max-width: 90% !important;
+         min-width: 90% !important;
+         }
+         .image-65-percent {
+         width: 65% !important;
+         height: auto;
+         max-width: 65% !important;
+         min-width: 65% !important;
+         }
+         .image-60-percent {
+         width: 60% !important;
+         height: auto;
+         max-width: 60% !important;
+         min-width: 60% !important;
+         }
+         .image-55-percent {
+         width: 55% !important;
+         height: auto;
+         max-width: 55% !important;
+         min-width: 55% !important;
+         }
+         .image-50-percent {
+         width: 50% !important;
+         height: auto;
+         max-width: 50% !important;
+         min-width: 50% !important;
+         }
+         .image-45-percent {
+         width: 45% !important;
+         height: auto;
+         max-width: 45% !important;
+         min-width: 45% !important;
+         }
+         .image-40-percent {
+         width: 40% !important;
+         height: auto;
+         max-width: 40% !important;
+         min-width: 40% !important;
+         }
+         .image-35-percent {
+         width: 35% !important;
+         height: auto;
+         max-width: 35% !important;
+         min-width: 35% !important;
+         }
+         .image-33-percent {
+         width: 33% !important;
+         height: auto;
+         max-width: 33% !important;
+         min-width: 33% !important;
+         }
+         .image-30-percent {
+         width: 30% !important;
+         height: auto;
+         max-width: 30% !important;
+         min-width: 30% !important;
+         }
+         .image-25-percent {
+         width: 25% !important;
+         height: auto;
+         max-width: 25% !important;
+         min-width: 25% !important;
+         }
+         .image-20-percent {
+         width: 20% !important;
+         height: auto;
+         max-width: 20% !important;
+         min-width: 20% !important;
+         }
+         .image-15-percent {
+         width: 15% !important;
+         height: auto;
+         max-width: 15% !important;
+         min-width: 15% !important;
+         }
+         .image-10-percent {
+         width: 10% !important;
+         height: auto;
+         max-width: 10% !important;
+         min-width: 10% !important;
+         }
+         .image-5-percent {
+         width: 5% !important;
+         height: auto;
+         max-width: 5% !important;
+         min-width: 5% !important;
+         }
+         .em_aside {
+         padding: 16px 16px !important;
+         /*Update the values as required*/
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_aside1 {
+         padding-left: 16px !important;
+         /*Update the values as required*/
+         padding-right: 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_aside_stack {
+         padding-bottom: 0px !important;
+         padding-left: 16px !important;
+         padding-top: 30px !important;
+         /*Update the values as required*/
+         padding-right: 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_no_padding_mobile {
+         padding-left: 0px !important;
+         padding-right: 0px !important;
+         Margin-left: 0px !important;
+         Margin-right: 0px !important;
+         }
+         .em_aside_divider {
+         padding-left: 16px !important;
+         padding-right: 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .bgImage {
+         background-image: url('https://info.nvidia.com/rs/156-OFN-742/imag=
+es/gtc24-nv-email-beat1-light-kv-1360-774h.jpg?version=3D0');
+         background-repeat: no-repeat;
+         background-position: bottom right;
+         background-size: 100%;
+         }
+         .em_full_img {
+         width: 100% !important;
+         height: auto !important;
+         max-width: 100% !important;
+         min-width: 100% !important;
+         }
+         .em_align_cent, .lightLogoWrapper {
+         text-align: center !important;
+         text-decoration: none !important;
+         width: 100% !important;
+         }
+         .em_spc_16 {
+         height: 16px !important;
+         }
+         .em_spc_18_mobile {
+         height: 18px !important;
+         line-height:  18px;
+         font-size: 18px;
+         }
+         .em_side {
+         width: 10px !important;
+         }
+         .em_top {
+         padding-top: 32px !important;
+         }
+         .em_top1 {
+         padding-top: 16px !important;
+         }
+         .em_top2_18px {
+         padding-top: 18px !important;
+         }
+         /*.em_cent {
+         text-align: center !important;
+         align-content: center !important;
+         margin: 0 auto !important;
+         } */
+         .background {
+         background: url("https://info.nvidia.com/rs/156-OFN-742/images/gtc=
+24-nv-email-beat1-light-kv-1360-774h.jpg?version=3D0") no-repeat bottom cen=
+ter !important;
+         background-size: auto 70% !important;
+         height: 250px;
+         }
+         .bannertext {
+         text-align: center;
+         }
+         .h1 {
+         font-weight: 700 !important;
+         font-size: 36px !important;
+         line-height: 1.25 !important;
+         }
+         .adjuster {
+         height: 0px !important;
+         }
+         .remove{
+         display: none !important;
+         }
+         #bannerbutton {
+         margin: 0 auto;
+         }
+         ul {
+         margin:0 auto;
+         }
+         @media only screen and (min-width:375px) and (max-device-width:678=
+px) and (orientation: portrait) and  (prefers-color-scheme: dark) {
+         .background {
+         background: url("https://info.nvidia.com/rs/156-OFN-742/images/gtc=
+24-nv-email-beat1-dark-kv-1360-774h.jpg?version=3D0") no-repeat bottom cent=
+er !important;
+         background-size: auto 70% !important;
+         height: 250px;
+         }
+         .dark, .darkLogoWrapperGtcLogo2026 {
+         display: none !important;
+         }
+         .lightLogoWrapperGtcLogo2026 {
+         display: table-cell !important;
+         vertical-align: middle !important;
+         padding-right: 15px !important;
+         }
+         }
+         }
+      </style>=20
+<style>
+         @media only screen and (max-width: 480px) {
+         table, td, span, p, div, a {
+         font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif !important=
+;
+         }
+         .darkLogoWrapperGtcLogo2026 img,
+         .lightLogoWrapperGtcLogo2026 img {
+         width: 100px !important;
+         height: auto !important;
+         }
+         .mktoContainer {
+         border: 2px #cccccc solid;
+         padding: 0px !important;
+         }
+         .em_main_table, .em_wrapper {
+         width: 100% !important;
+         min-width: 100% !important;
+         }
+         .image-100-percent {
+         width: 100% !important;
+         height: auto;
+         max-width: 100% !important;
+         min-width: 100% !important;
+         }
+         .image-95-percent {
+         width: 95% !important;
+         height: auto;
+         max-width: 95% !important;
+         min-width: 95% !important;
+         }
+         .image-90-percent {
+         width: 90% !important;
+         height: auto;
+         max-width: 90% !important;
+         min-width: 90% !important;
+         }
+         .image-85-percent {
+         width: 85% !important;
+         height: auto;
+         max-width: 85% !important;
+         min-width: 85% !important;
+         }
+         .image-80-percent {
+         width: 80% !important;
+         height: auto;
+         max-width: 80% !important;
+         min-width: 80% !important;
+         }
+         .image-75-percent {
+         width: 75% !important;
+         height: auto;
+         max-width: 75% !important;
+         min-width: 75% !important;
+         }
+         .image-70-percent1 {
+         width: 70% !important;
+         height: auto;
+         max-width: 70% !important;
+         min-width: 70% !important;
+         }
+         .image-70-percent {
+         width: 90% !important;
+         height: auto;
+         max-width: 90% !important;
+         min-width: 90% !important;
+         }
+         .image-65-percent {
+         width: 65% !important;
+         height: auto;
+         max-width: 65% !important;
+         min-width: 65% !important;
+         }
+         .image-60-percent {
+         width: 60% !important;
+         height: auto;
+         max-width: 60% !important;
+         min-width: 60% !important;
+         }
+         .image-55-percent {
+         width: 55% !important;
+         height: auto;
+         max-width: 55% !important;
+         min-width: 55% !important;
+         }
+         .image-50-percent {
+         width: 50% !important;
+         height: auto;
+         max-width: 50% !important;
+         min-width: 50% !important;
+         }
+         .image-45-percent {
+         width: 45% !important;
+         height: auto;
+         max-width: 45% !important;
+         min-width: 45% !important;
+         }
+         .image-40-percent {
+         width: 40% !important;
+         height: auto;
+         max-width: 40% !important;
+         min-width: 40% !important;
+         }
+         .image-35-percent {
+         width: 35% !important;
+         height: auto;
+         max-width: 35% !important;
+         min-width: 35% !important;
+         }
+         .image-33-percent {
+         width: 33% !important;
+         height: auto;
+         max-width: 33% !important;
+         min-width: 33% !important;
+         }
+         .image-30-percent {
+         width: 30% !important;
+         height: auto;
+         max-width: 30% !important;
+         min-width: 30% !important;
+         }
+         .image-25-percent {
+         width: 25% !important;
+         height: auto;
+         max-width: 25% !important;
+         min-width: 25% !important;
+         }
+         .image-20-percent {
+         width: 20% !important;
+         height: auto;
+         max-width: 20% !important;
+         min-width: 20% !important;
+         }
+         .image-15-percent {
+         width: 15% !important;
+         height: auto;
+         max-width: 15% !important;
+         min-width: 15% !important;
+         }
+         .image-10-percent {
+         width: 10% !important;
+         height: auto;
+         max-width: 10% !important;
+         min-width: 10% !important;
+         }
+         .image-5-percent {
+         width: 5% !important;
+         height: auto;
+         max-width: 5% !important;
+         min-width: 5% !important;
+         }
+         .em_aside {
+         padding: 16px 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_aside1 {
+         padding: 24px 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_aside_stack {
+         padding-bottom: 0px !important;
+         padding-top: 16px !important;
+         padding-left: 16px !important;
+         padding-right: 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_no_padding_mobile {
+         padding-left: 0px !important;
+         padding-right: 0px !important;
+         Margin-left: 0px !important;
+         Margin-right: 0px !important;
+         }
+         .em_aside_divider {
+         padding-left: 16px !important;
+         padding-right: 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_full_img {
+         width: 100% !important;
+         height: auto !important;
+         }
+         .em_align_cent, .lightLogoWrapper {
+         text-align: center !important;
+         width: 100% !important;
+         }
+         .em_spc_16 {
+         height: 8px !important;
+         }
+         .em_side {
+         width: 10px !important;
+         }
+         .em_top {
+         padding-top: 32px !important;
+         }
+         .em_top1 {
+         padding-top: 16px !important;
+         }
+         /*.em_cent {
+         text-align: center !important;
+         align-content: center !important;
+         margin: 0 auto !important;
+         } */
+         .background {
+         background: url("https://info.nvidia.com/rs/156-OFN-742/images/gtc=
+24-nv-email-beat1-light-kv-767x300-mobile-transparent-top2%20copy.png") no-=
+repeat bottom center !important;
+         background-size: auto 240px !important;
+         height: auto;
+         padding-bottom: 350px;
+         padding-top: 0px;
+         }
+         .bannertext {
+         text-align: center;
+         }
+         .adjuster {
+         height: 0px !important;
+         }
+         .remove{
+         display: none !important;
+         }
+         #bannerbutton {
+         margin: 0 auto;
+         }
+         ul, li  {
+         text-align: left;
+         }
+         .h1 {
+         font-size: 36px !important;
+         line-height: 1.25 !important;
+         }
+         .inline {
+         display: table !important;
+         }
+         .gtcmobileapplink {
+         float: none !important;
+         }
+         .gtcmobileappwrapper {
+         padding: 10px 0px 25px 0px !important;
+         Margin-left: 0px !important;
+         Margin-right: 0px !important;
+         }
+         .gtcmobilecontainer {
+         text-align: center !important;
+         }
+         .gtcmobileapple {
+         padding-right: 0px !important;
+         width: 60% !important;
+         height: auto;
+         max-width: 180px !important;
+         min-width: 0 !important;
+         margin-right: auto;
+         margin-left: auto;
+         }
+         .gtcmobileandroid {
+         padding-left: 0px !important;
+         width: 60% !important;
+         height: auto;
+         max-width: 180px !important;
+         min-width: 0 !important;
+         margin-right: auto;
+         margin-left: auto;
+         }
+         }
+         @media only screen and (max-width: 480px) {
+         .background {
+         background: url("https://info.nvidia.com/rs/156-OFN-742/images/gtc=
+24-nv-email-beat1-light-kv-767x300-mobile-transparent-top2%20copy.png") no-=
+repeat bottom center !important;
+         background-size: auto 240px !important;
+         height: auto;
+         padding-bottom: 350px;
+         padding-top: 0px;
+         }
+         }
+         @media only screen and (max-width: 480px) and  (prefers-color-sche=
+me: dark) {
+         .background {
+         background-image: url("https://info.nvidia.com/rs/156-OFN-742/imag=
+es/gtc24-nv-email-beat1-dark-kv-767x1500-mobile.png")  !important;
+         background-size: auto 240px !important;
+         height: auto;
+         padding-bottom: 350px;
+         padding-top: 0px;
+         }
+         .dark, .darkLogoWrapperGtcLogo2026 {
+         display: none !important;
+         }
+         .lightLogoWrapperGtcLogo2026 {
+         display: table-cell !important;
+         vertical-align: middle !important;
+         padding-right: 15px !important;
+         }
+         .lightLogoWrapperGtcLogo2026 img {
+         width: 100px !important;
+         height: auto !important;
+         }
+         [data-ogsb] .background {
+         background-image: url("https://info.nvidia.com/rs/156-OFN-742/imag=
+es/gtc24-nv-email-beat1-dark-kv-767x1500-mobile.png")  !important;
+         }
+         }
+      </style>=20
+<style>
+         .MsoNormal {
+         font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif !important=
+;
+         }
+         .displayNone{
+         display: none !important;
+         mso-hide: all !important;
+         font-size: 0;
+         max-height: 0;
+         line-height: 0;
+         }
+         .displayTable{
+         display: table !important;
+         }
+         .footerGrayText {
+         color: #999999 !important;
+         }
+         p.MsoNormal, p.MsoNormal span, p.MsoNormal ul {
+         margin: 0px !important;
+         line-height: 0px !important;
+         height: 0px !important;
+         display: none !important;
+         }
+         .aisummitindiaheaderpadding {
+         padding-left: 30px;
+         }
+         .inlinetableborder {
+         border-color: #000000;
+         border: 1px solid #000000;
+         }
+         .h1 {
+         font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif;
+         font-weight: 700;
+         font-size: 36px;
+         line-height: 1.25 !important;
+         }
+         .h2 {
+         font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif;
+         font-weight: 700;
+         font-size: 24px;
+         line-height: 1.25 !important;
+         }
+         .h3 {
+         font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif;
+         font-weight: 700;
+         font-size: 20px;
+         line-height: 1.25 !important;
+         }
+         .h4 {
+         font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif;
+         font-size: 18px;
+         line-height: 125%;
+         }
+         .ii {
+         text-decoration: none !important;
+         color: #76b900 !important;
+         }
+         a, a[href], a[href]:not([class]), a[href]:not([class]):active, a:l=
+ink, .ii {
+         text-decoration-color: #76b900 !important;
+         text-decoration: underline;
+         text-decoration-thickness: 2px;
+         color: inherit;
+         font-weight: inherit;
+         text-underline-color: #76b900;
+         text-underline-position: under !important;
+         text-underline-thicknness: 2px !important;
+         }
+         a:nolink {
+         text-decoration: none !important;
+         text-underline-thickness: 0px !important;
+         }
+         a.button, a.button2, a.chevron, a.blackbutton {
+         font-weight:700;
+         text-decoration:none;
+         }
+         a:visited {
+         color: inherit;
+         }
+         a[x-apple-data-detectors] {
+         color: inherit !important;
+         text-decoration: none !important;
+         font-size: inherit !important;
+         font-family: inherit !important;
+         font-weight: inherit !important;
+         line-height: inherit !important;
+         }
+         #MessageViewBody a {
+         color: inherit !important;
+         text-decoration: none !important;
+         font-size: inherit !important;
+         font-family: inherit !important;
+         font-weight: inherit !important;
+         line-height: inherit !important;
+         }
+      </style>=20
+<!--[if gte mso 7]>
+      <xml>
+         <o:OfficeDocumentSettings>
+            <o:AllowPNG/>
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+         </o:OfficeDocumentSettings>
+      </xml>
+      <style>
+         .em_font, a, span, td, div {
+         font-family: Arial, Helvetica, Sans-Serif  !important;
+         mso-hyphenate: none;
+         }
+         table {
+         border-collapse: collapse;
+         border-spacing: 0;
+         }
+         td,tr,table {
+         border-collapse: collapse; mso-table-lspace:0; mso-table-rspace:0;
+         border-spacing: 0;
+         }
+         tr {
+         font-size:0px; line-height:0px; border-collapse:collapse;
+         }
+         img {
+         -ms-interpolation-mode:bicubic; border-style:none; outline:none; t=
+ext-decoration:none;
+         }
+         * {
+         mso-line-height-rule: exactly !important;
+         mso-line-height: 1.68;
+         }
+         .ms-keep-black {
+         mso-color-alt: auto;
+         mso-style-textfill-type:gradient;
+         mso-style-textfill-fill-gradientfill-stoplist:"0 \#000000 1 100000=
+\,99000 \#000000 1 100000";
+         color:#FFFFFF !important;
+         }
+      </style>
+      <![endif]-->=20
+<!-- Style for Dark Mode -->=20
+<style type=3D"text/css">
+         :root {
+         color-scheme: light dark;
+         supported-color-schemes: light dark;
+         }
+         @media (prefers-color-scheme: dark) {
+         .background {
+         background-image: url("https://info.nvidia.com/rs/156-OFN-742/imag=
+es/gtc24-nv-email-beat1-dark-kv-1360-774h.jpg?version=3D0")  !important;
+         }
+         .dark, .darkLogoWrapperGtcLogo2026 {
+         display: none !important;
+         }
+         .light {
+         display: block !important;
+         text-align: center !important;
+         margin: 0 auto !important;
+         }
+         .lightLogoWrapper {
+         display: block !important;
+         text-align: center !important;
+         margin: 0 auto;
+         width: 100% !important;
+         }
+         .lightLogoWrapperGtcLogo2026 {
+         display: table-cell !important;
+         text-align: left !important;
+         margin: 0;
+         width: auto !important;
+         vertical-align: middle !important;
+         padding-right: 15px !important;
+         }
+         .lightLogoWrapperGtcLogo2026 img {
+         height: auto !important;
+         display: block !important;
+         }
+         .mktoContainer {
+         border: none !important;
+         }
+         td:not(.mktoContainer,.dark, .button, .keepcolorindarkmode, .darkm=
+ode_fff) {
+         color: #FFFFFF !important;
+         }
+         td:not(.mktoContainer, .dark, .bannertext, .button, .bannerbkg, .k=
+eepcolorindarkmode, .darkmode_111, .darkmode_fff) {
+         background-color: #1a1a1a !important;
+         }
+         .darkmode_111 {
+         background-color: #111111 !important;
+         color: #FFFFFF !important;
+         }
+         .darkmode_fff {
+         background-color: #FFFFFF !important;
+         color: #000000 !important;
+         }
+         .keepwhite {
+         color: #FFFFFF !important;
+         }
+         .keepblack {
+         color: #000000 !important;
+         }
+         a {
+         color: #FFFFFF !important;
+         }
+         a.button {
+         color: #000000 !important;
+         border-color: #76b800;
+         background-color: #76b900 !important;
+         }
+         a.button2 {
+         border-color: #76b800;
+         }
+         td.button {
+         border-color: #76b800 !important;
+         border-width: 2px !important;
+         border-style: solid;
+         background-color: #76b900 !important;
+         }
+         .buttontd {
+         background-color: #76b900 !important;
+         border: 2px solid #76b900 !important;
+         }
+         .inlinetableborder {
+         border-color: #FFFFFF;
+         border: 1px solid #FFFFFF;
+         }
+         a.button2 {
+         border-color: #76b800;
+         }
+         td.button2 {
+         border-color: #76b800 !important;
+         border-width: 2px !important;
+         border-style: solid;
+         }
+         .button2td {
+         border: 2px solid #76b900 !important;
+         }
+         .blackbuttontd {
+         border: 2px solid #ffffff !important;
+         }
+         .blackbutton {
+         font-weight: 700;
+         }
+         }
+         <!-- dark mode Outlook mobile app -->
+         [data-ogsb] .dark, [data-ogsb] .darkLogoWrapperGtcLogo2026 {
+         display: none !important;
+         }
+         [data-ogsb] .light {
+         display: block !important;
+         text-align: center !important;
+         margin: 0 auto !important;
+         }
+         [data-ogsb] .darkLogoWrapper {
+         display: none !important;
+         }
+         [data-ogsb] .lightLogoWrapper {
+         display: block !important;
+         text-align: center !important;
+         margin: 0 auto;
+         width: 100% !important;
+         }
+         [data-ogsb] .lightLogoWrapperGtcLogo2026 {
+         display: table-cell !important;
+         text-align: left !important;
+         margin: 0;
+         width: auto !important;
+         vertical-align: middle !important;
+         padding-right: 15px !important;
+         }
+         [data-ogsb] .lightLogoWrapperGtcLogo2026 img {
+         height: auto !important;
+         display: block !important;
+         }
+         [data-ogsb] .mktoContainer {
+         border: none !important;
+         }
+         [data-ogsb] a.button {
+         color: #000000 !important;
+         border-color: #76b800;
+         background-color: #76b900 !important;
+         }
+         [data-ogsb] .button {
+         border-color: #76b800 !important;
+         background-color: #76b900 !important;
+         }
+         [data-ogsb] .buttontd {
+         background-color: #76b900 !important;
+         }
+         [data-ogsb] a.button2 {
+         border-color: #76b800;
+         }
+         [data-ogsb] .button2 {
+         border-color: #76b800 !important;
+         }
+         [data-ogsb] .blackbuttontd {
+         border: 2px solid #ffffff !important;
+         }
+         [data-ogsb] .blackbutton {
+         border: 2px solid #fff !important;
+         }
+         [data-ogac] .ms-keep-black {
+         color: #000 !important;
+         }
+         /*[data-ogsb]=09a {
+         color: #FFFFFF !important;
+         } */
+         /*
+         [data-ogsb] .bannertext {
+         color: #76b900 !important;
+         } */
+      </style>=20
+<!-- Style for Dark Mode End -->=20
+<!-- Knak Specific CSS Starts -->=20
+<style type=3D"text/css"> .mj-outlook-group-fix:not(.no-stack-on-mobile) { =
+width:100% !important; }
+         /* restore 20% columns for this module */
+         .no-stack-on-mobile {
+         width: 20% !important;
+         max-width: 20% !important;
+         display: inline-block !important;
+         } a.mso-button-dark-mode {background: transparent !important;}=20
+      </style>=20
+<style type=3D"text/css">@media only screen and (min-width:700px) { .mj-col=
+umn-per-100 { width:100% !important; max-width: 100%; } .mj-column-per-17 {=
+ width:17% !important; max-width: 17%; } .mj-column-per-83 { width:83% !imp=
+ortant; max-width: 83%; } .mj-column-per-34 { width:34% !important; max-wid=
+th: 34%; } .mj-column-per-3 { width:3% !important; max-width: 3%; } .mj-col=
+umn-per-63 { width:63%
+         !important; max-width: 63%; } .mj-column-per-25 { width:25% !impor=
+tant; max-width: 25%; } .mj-column-per-75 { width:75% !important; max-width=
+: 75%; } }
+      </style>=20
+<style type=3D"text/css">.no-stack-equal-height-table { display: flex !impo=
+rtant; } .no-stack-equal-height-td { display: inline-block !important; } .n=
+o-stack-equal-height-content { display: table !important; vertical-align: i=
+nitial !important; } .links-000000-underline-76B900 a { color: #000000; tex=
+t-decoration: underline; text-decoration-color: #76b900; text-underline-col=
+or:=20
+         #76b900; } .links-1A1A1A-underline-76B900-bold a { color: #1a1a1a;=
+ text-decoration: underline; text-decoration-color: #76b900; text-underline=
+-color: #76b900; font-weight: bold; } @media only screen and (min-width:480=
+px) { .mj-column-per-32 { width:32% !important; max-width: 32%; } .mj-colum=
+n-per-22 { width:22% !important; max-width: 22%; } .mj-column-per-78 {=20
+         width:78% !important; max-width: 78%; } .mj-column-per-2 { width:2=
+% !important; max-width: 2%; } .padding-healthcare-stories { padding-left: =
+40px !important; padding-right: 40px !important;} .padding-30px-40px-30px-4=
+0px { padding: 30px 40px 30px 40px !important} .padding-0px-0px-0px-5px { p=
+adding: 0px 0px 0px 5px !important} .height-8px { height: 8px !important}=
+=20
+         .line-height-8px { line-height: 8px !important} .max-width-40px { =
+max-width: 40px !important} } @media screen and (prefers-color-scheme: dark=
+) { .dark-mode-link-color-FFFFFF:not([class^=3D"x_"]) a { color: #FFFFFF !i=
+mportant} }
+      </style>=20
+<style type=3D"text/css">a.links-000000-underline-76B900 { color: #000000; =
+text-decoration: underline; text-decoration-color: #76B900; text-underline-=
+color: #76B900; } a.links-000000-underline { color: #000000; text-decoratio=
+n: underline; } a.links-1A1A1A-underline-76B900 { color: #1A1A1A; text-deco=
+ration: underline; text-decoration-color: #76B900; text-underline-color: #7=
+6B900; }
+         a.links-1A1A1A-bold { color: #1A1A1A; text-decoration: none; font-=
+weight: bold; } a.links-999999 { color: #999999; text-decoration: none; } @=
+media only screen and (min-width:700px) { .height-30px { height: 30px !impo=
+rtant} .line-height-30px { line-height: 30px !important} .padding-10px-40px=
+-10px-40px { padding: 10px 40px 10px 40px !important} .height-20px { height=
+: 20px !important}
+         .line-height-20px { line-height: 20px !important} .padding-30px-40=
+px-15px-40px { padding: 30px 40px 15px 40px !important} .padding-15px-40px-=
+15px-40px { padding: 15px 40px 15px 40px !important} .margin-0-auto-0-0 { m=
+argin: 0 auto 0 0 !important} .img-full-width { max-width: 100% !important}=
+ .padding-0px-0px-0px-0px { padding: 0px 0px 0px 0px !important} .padding-1=
+5px-40px-30px-40px { padding: 15px=20
+         40px 30px 40px !important} .padding-0px-40px-0px-40px { padding: 0=
+px 40px 0px 40px !important} .padding-0px-0px-0px-10px { padding: 0px 0px 0=
+px 10px !important} .margin-0-0-0-auto { margin: 0 0 0 auto !important} .pa=
+dding-0px-10px-0px-0px { padding: 0px 10px 0px 0px !important} .padding-2px=
+-40px-2px-40px { padding: 2px 40px 2px 40px !important} }
+         @media screen and (prefers-color-scheme: dark) { .dark-mode-backgr=
+ound-color-000000:not([class^=3D"x_"]) { background-color: #000000 !importa=
+nt} .dark-mode-color-FFFFFF:not([class^=3D"x_"]) { color: #FFFFFF !importan=
+t} a.dark-mode-link-color-FFFFFF:not([class^=3D"x_"]) { color: #FFFFFF !imp=
+ortant} .dark-mode-background-color-FFFFFF:not([class^=3D"x_"]) { backgroun=
+d-color: rgba(255,255,255,0.99)
+         !important} }
+      </style>=20
+<!--[if mso]>
+      <style> .hide-on-mobile {display:block !important} </style>
+      <![endif]-->=20
+<!--[if gte mso 16]>
+      <style> a.mso-text-black { mso-style-textfill-type: gradient; mso-sty=
+le-textfill-fill-gradientfill-stoplist: "0 \#000000 1 100000\,99000 \#00000=
+0 1 100000"; color: #ffffff !important; } </style>
+      <![endif]-->=20
+<style type=3D"text/css">#outlook a { padding:0; }</style>=20
+<!--[if mso]>=20
+      <xml>
+         <o:OfficeDocumentSettings xmlns:o=3D"urn:schemas-microsoft-com:off=
+ice:office">
+            <o:AllowPNG/>
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+         </o:OfficeDocumentSettings>
+         <w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:office:word">
+            <w:DontUseAdvancedTypographyReadingMail/>
+         </w:WordDocument>
+      </xml>
+      <style type=3D"text/css"> .mj-outlook-group-fix:not(.no-stack-on-mobi=
+le) { width:100% !important; } /* restore 20% columns for this module */
+         .no-stack-on-mobile {
+         width: 20% !important;
+         max-width: 20% !important;
+         display: inline-block !important;
+         }=20
+      </style>
+      <![endif]-->=20
+<!--[if !mso]><!-->=20
+<link href=3D"https://client-data.knak.io/production/company_data/652d3d461=
+68e7/custom-fonts/652f284fe9266/fonts.css" rel=3D"stylesheet" type=3D"text/=
+css">=20
+<style type=3D"text/css">@import url(https://client-data.knak.io/production=
+/company_data/652d3d46168e7/custom-fonts/652f284fe9266/fonts.css);</style>=
+=20
+<!--<![endif]-->=20
+<style type=3D"text/css">@media only screen and (min-width:700px) { .mj-col=
+umn-per-100 { width:100% !important; max-width: 100%; } .mj-column-per-20 {=
+ width:20% !important; max-width: 20%; } }</style>=20
+<style type=3D"text/css">.links-FFFFFF-underline-76B900 a { color: #FFFFFF;=
+ text-decoration: underline; text-decoration-color: #76B900; text-underline=
+-color: #76B900; } .links-1A1A1A-underline a { color: #1A1A1A; text-decorat=
+ion: underline; } u ~ div .img-container img + div { display: none } @media=
+ only screen and (min-width:700px) { .padding-progress-bar { padding: 60px =
+40px=20
+         75px 40px !important} .font-size-36px { font-size: 36px !important=
+} .padding-30px-0px-30px-0px { padding: 30px 0px 30px 0px !important} .heig=
+ht-10px { height: 10px !important} .line-height-10px { line-height: 10px !i=
+mportant} .font-size-14px { font-size: 14px !important} }
+      </style>=20
+<style type=3D"text/css">.image-highlight{transition: 0.3s;}.image-highligh=
+t:hover{filter: brightness(1.2);}</style>=20
+<!--[if mso]>
+      <style>  .mso-font-size-36px { font-size: 36px !important; } .mso-fon=
+t-size-14px { font-size: 14px !important; } </style>
+      <![endif]-->=20
+<style> @supports(--css:variables) { td[style*=3D"border-radius"] { -webkit=
+-filter: drop-shadow(0 0 1px transparent); } }</style>=20
+<!-- Knak Specific CSS Ends -->=20
+</head>=20
+<body id=3D"body" style=3D"width: 100%; min-width: 100%; margin-top: 0; mar=
+gin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-rig=
+ht: 0; padding-bottom: 0; padding-left: 0; font-family:'NVIDIAsans', Arial,=
+ Helvetica, Sans-Serif; " vlink=3D"#004831">=20
+<!-- Yahoo -->=20
+<style>
+         @media only screen and (max-width: 480px) {
+         table, td, span, p, div, a {
+         font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif !important=
+;
+         }
+         .mktoContainer {
+         border: 2px #cccccc solid;
+         padding: 0px !important;
+         }
+         .em_main_table, .em_wrapper {
+         width: 100% !important;
+         min-width: 100% !important;
+         }
+         .image-70-percent {
+         width: 90% !important;
+         height: auto;
+         max-width: 90% !important;
+         min-width: 90% !important;
+         }
+         .aisummitindiaheaderpadding {
+         padding-left: 16px;
+         }
+         .aisummitindiaheaderalign {
+         text-align: center;
+         text-align: -webkit-center !important;
+         }
+         .em_aside {
+         padding: 16px 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_aside1 {
+         padding: 24px 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_aside_stack {
+         padding-bottom: 0px !important;
+         padding-top: 16px !important;
+         padding-left: 16px !important;
+         padding-right: 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_no_padding_mobile {
+         padding-left: 0px !important;
+         padding-right: 0px !important;
+         Margin-left: 0px !important;
+         Margin-right: 0px !important;
+         }
+         .em_aside_divider {
+         padding-left: 16px !important;
+         padding-right: 16px !important;
+         Margin-left: 16px !important;
+         Margin-right: 16px !important;
+         }
+         .em_full_img {
+         width: 100% !important;
+         height: auto !important;
+         }
+         .em_align_cent, .lightLogoWrapper {
+         text-align: center !important;
+         width: 100% !important;
+         }
+         .em_spc_16 {
+         height: 8px !important;
+         }
+         .em_spc_18_mobile {
+         height: 18px !important;
+         line-height:  18px;
+         font-size: 18px;
+         }
+         .em_side {
+         width: 10px !important;
+         }
+         .em_top {
+         padding-top: 32px !important;
+         }
+         .em_top1 {
+         padding-top: 16px !important;
+         }
+         .em_top2_18px {
+         padding-top: 18px !important;
+         }
+         /*.em_cent {
+         text-align: center !important;
+         align-content: center !important;
+         margin: 0 auto !important;
+         } */
+         .background {
+         background: url("https://info.nvidia.com/rs/156-OFN-742/images/gtc=
+24-nv-email-beat1-light-kv-767x300-mobile-transparent-top2%20copy.png") no-=
+repeat bottom center !important;
+         background-size: auto 240px !important;
+         height: auto;
+         padding-bottom: 350px;
+         padding-top: 0px;
+         }
+         .bannertext {
+         text-align: center;
+         }
+         .adjuster {
+         height: 0px !important;
+         }
+         .remove{
+         display: none !important;
+         }
+         #bannerbutton {
+         margin: 0 auto;
+         }
+         ul,li {
+         text-align: left;
+         }
+         .h1 {
+         font-size: 36px !important;
+         line-height: 1.25 !important;
+         }
+         .inline {
+         display: table !important;
+         }
+         }
+      </style>=20
+<!-- Yahoo ends -->=20
+<!-- Preheader Copy Start -->=20
+<div style=3D"display:none; width:0px; height:0px; max-width:0px; max-heigh=
+t:0px; overflow:hidden; opacity:0; mso-hide:all; ">=20
+<div class=3D"mktoText" dir=3D"ltr" id=3D"Preheadertext" style=3D"font-size=
+:1px;font-family:'NVIDIAsans', Arial, Helvetica, Sans-Serif; color:#ffffff;=
+font-weight:normal;text-align:center;">
+Explore the GTC Washington, D.C. catalog for sessions on open models, agent=
+ic AI, and robotics.
+</div>=20
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">
+ =E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp=
+; =E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=20
+</div>=20
+</div>=20
+<!-- Preheader Copy End -->=20
+<!--Full width outer table start-->=20
+<table height=3D"100%" width=3D"100%" bgcolor=3D"#cccccc" align=3D"center" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_table" st=
+yle=3D"min-width:100%; margin:0px, padding:0px; width:100%; ;mso-table-lspa=
+ce: 0pt;mso-table-rspace: 0pt;-ms-text-size=3D
+         -adjust: 100%;-webkit-text-size-adjust: 100%;height: 100%">=20
+<tbody>
+<tr>=20
+<td align=3D"center" class=3D"mktoContainer body" id=3D"MainContainer" styl=
+e=3D"padding: 32px 0px">
+<table align=3D"center" bgcolor=3D"#FFFFFF" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"NVHeader" style=
+=3D"width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<!--snippet-->=20
+<div class=3D"mktoSnippet" id=3D"HeaderLogoOnline">
+<div>=20
+<table style=3D"table-layout: fixed;" class=3D"em_main_table" width=3D"680"=
+ cellspacing=3D"0" cellpadding=3D"0" border=3D"0" align=3D"center">=20
+<tbody>=20
+<tr>=20
+<td class=3D"em_aside2" style=3D"padding: 12px 40px 12px 40px;" valign=3D"t=
+op" align=3D"center">=20
+<table class=3D"em_wrapper" cellspacing=3D"0" cellpadding=3D"0" border=3D"0=
+" align=3D"left">=20
+<tbody>=20
+<tr>=20
+<td class=3D"em_align_cent darkLogoWrapper" valign=3D"top" align=3D"left"><=
+a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mSM9c6p8zf53Id4GXBRuVqrH=
+CmWO_yoopIh_dDFp90HaqNhi7RXQfT40ofuFRAWNoEQ=3D" target=3D"_blank" title=3D"=
+NVIDIA"
+><img src=3D"https://info.nvidia.com/rs/156-OFN-742/images/NVIDIA-Logo-3.3.=
+png" alt=3D"NVIDIA Logo" constrain=3D"true" imagepreview=3D"false" style=3D=
+"margin: 0 auto; padding: 0; border: 0; display: block;" class=3D"dark" wid=
+th=3D"109" height=3D"20"></a></td>=20
+</tr>=20
+<tr>=20
+<td class=3D"em_align_cent lightLogoWrapper" style=3D"mso-hide: all; displa=
+y: none;" valign=3D"top" align=3D"left"><a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mSM9c6p8zf53Id4GXBRuVqrH=
+CmWO_yoopIh_dDFp90HaqNhi7RXQfT40ofuFRAWNoEQ=3D" target=3D"_blank" title=3D"=
+NVIDIA"
+><img src=3D"https://info.nvidia.com/rs/156-OFN-742/images/nv-black-top-bar=
+-logo-small.png" alt=3D"NVIDIA Logo" constrain=3D"true" imagepreview=3D"fal=
+se" style=3D"margin: 0 auto; padding: 0; border: 0; display: block;" class=
+=3D"light" width=3D"109" height=3D"20"></a></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>=20
+</div>
+</div>=20
+<!--end snippet--></td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#000000" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+leBlankb638cdee-17cb-4994-b911-db200fb52190" style=3D"background-color: #00=
+0000;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=20
+<table style=3D"border-spacing: 0px;">=20
+<tbody>=20
+<tr>=20
+<td class=3D"mktoText" dir=3D"ltr" id=3D"BlankModule666d35ba-b885-4920-a73d=
+-57aa290abbb7" style=3D"padding:0px;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0"><div align=3D"center" bgcolor=3D"${MFGModuleColor}" class=3D"mk=
+toImg" id=3D"Banner1280" mktoname=3D"Banner 680" mktolockimgsize=3D"true"><=
+a href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mc6PjKwEKyw6CI=
+FfPtQKQAyvZOQaEG2_n3CooKBYoE6OUNE3FeYPDeoigeyaO1FLiZU=3D" target=3D"_blank"=
+ ><img align=3D"center" alt=3D"NVIDIA" border=3D"0" class=3D"em_full_img" h=
+eight=3D"auto" src=3D"https://info.nvidia.com/rs/156-OFN-742/images/4055000=
+-siggraph-25-email-header-1360x300.jpg" width=3D"680" style=3D"max-width: 6=
+80px;"></a></div></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"MFGH=
+eaderOnly" style=3D"background-color: #000000;width:680px; min-width:680px;=
+" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#000000" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside1" style=3D"padding: 30px 40px 30px 4=
+0px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" class=3D"h1 em_cent" style=3D"color: #FFFFFF; font-famil=
+y: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 36px;mso-line-hei=
+ght-rule:exactly; line-height: 125%;font-weight:700;"><span class=3D"h1 mkt=
+oText em_cent em_font" dir=3D"ltr" id=3D"Module0HeaderText">October 2026 Ne=
+ws</span></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#EEEEEE" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Mobi=
+leDividerGreyLine16174bb2-a33d-47d9-a570-5e62abe2b564" style=3D"background-=
+color: #EEEEEE;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#EEEEEE" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside_divider" style=3D"padding: 2px 40px =
+2px 40px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr align=3D"center">=20
+<td height=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:1p=
+x solid #EEEEEE; font-size:0px; mso-line-height-rule:exactly; line-height: =
+0px;display: block;" class=3D"darkLogoWrapper"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#EEEEEE" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+le8G8717615f-699f-4588-84ce-c447e1c7e045" style=3D"background-color: #EEEEE=
+E;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" bgcolor=3D"#EEEEEE" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside1" style=3D"padding: 30px 40px 30px 4=
+0px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 205px;float: left;" width=3D"205">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"em_main_table" style=3D"width: 205px;" width=3D"205">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_main_table mktoText" id=3D"Module8GImagec1=
+00042a-823a-4030-8cf5-ab88281c12a7" style=3D"color: #1a1a1a; word-break: br=
+eak-word;" valign=3D"top" width=3D"100%"><div class=3D"mktoImg" id=3D"Modul=
+e13Imagefe4c2892-4db5-4ee5-93ac-81edeaf5cd4c" mktoname=3D"Module 13 Image" =
+width=3D"100%" mktolockimgsize=3D"false" mktolockimgstyle=3D"true"><a href=
+=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mc6PjKwEKyw6CIFfPtQK=
+QAyvZOQaEG2_n3CooKBYoE6OUNE3FeYPDeoigeyaO1FLiZU=3D" target=3D"_blank" ><img=
+ src=3D"https://info.nvidia.com/rs/156-OFN-742/images/fc-m1-1026-enterprise=
+-newsletter-nala.jpg?version=3D0" width=3D"205" height=3D"205" class=3D"ima=
+ge-70-percent" style=3D"margin: 0; padding: 0; display: block; border: 0px;=
+ outline: none; max-width: 100%; height:auto;"></a></div></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 375px; float: right;" width=3D"375">=
+=20
+<tbody>=20
+<tr>=20
+<td>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 375px;" width=3D"375">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText em_top1 h4" dir=3D"ltr=
+" id=3D"Module8GTitled9fe10f9-c9b6-4852-bcf6-8eb899658b64" style=3D"color: =
+#000000; word-break: break-word; font-family: 'NVIDIAsans', Arial, Helvetic=
+a, Sans-Serif; font-size: 18px;mso-line-height-rule:exactly; line-height: 1=
+25%;font-weight:700;">The GTC Washington, D.C. Session Catalog Is Now Open<=
+/td>=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Mod=
+ule8GCopyBlockcb7747da-3f23-4ace-bdb7-6cd87078f52e" style=3D"color:#1a1a1a;=
+ font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 14px; =
+mso-line-height-rule:exactly; line-height: 1.68; mso-line-height-alt: 168%;=
+ word-break: break-word;">Dig into the GTC Washington, D.C. session catalog=
+ for the latest advances in NVIDIA CUDA=E2=84=A2 and accelerated libraries,=
+ open models, agentic AI, physical AI and robotics, and AI for science.</td=
+>=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" bgcolor=3D" #EEEEEE" class=3D"em_cent" style=3D"backgrou=
+nd-color: #EEEEEE;" valign=3D"top">=20
+<!--BUTTON START-->=20
+<table bgcolor=3D"#76b900" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ class=3D"em_cent">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font mktoText button" dir=3D"ltr" id=3D"Modu=
+le8GButton478ab70b-1491-4583-ae1c-f5f381aef355" style=3D"color: #000000; fo=
+nt-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 14px; mso=
+-line-height-rule:exactly; line-height: 100%; font-weight: 700; border: 2px=
+ solid #76b900;" valign=3D"middle"><a class=3D"button" href=3D "https://go.=
+nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mc6PjKwEKyw6CIFfPtQKQAyvZOQaEG2_n3Co=
+oKBYoE6OUNE3FeYPDeoigeyaO1FLiZU=3D" style=3D"display: inline-block; text-de=
+coration: none; color: #000000; border: 0 solid #76b900; padding: 10px 12px=
+ 10px 12px;" target=3D"_blank" >Explore the Catalog </a></td>=20
+</tr>=20
+</tbody>=20
+</table>=20
+<!--BUTTON END--></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#EEEEEE" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Mobi=
+leDividerGreyLine92db12df-3328-4873-bfb1-ca757728e247" style=3D"background-=
+color: #EEEEEE;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#EEEEEE" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside_divider" style=3D"padding: 2px 40px =
+2px 40px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr align=3D"center">=20
+<td height=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:1p=
+x solid #EEEEEE; font-size:0px; mso-line-height-rule:exactly; line-height: =
+0px;display: block;" class=3D"darkLogoWrapper"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+leBlank1da917c0-b7c9-46d5-b154-d8b912e520ed" style=3D"background-color: #ff=
+ffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=20
+<table>=20
+<tbody>=20
+<tr>=20
+<td class=3D"mktoText" dir=3D"ltr" id=3D"BlankModule3e4a90ff-4a90-4bf6-8b61=
+-9f8a5e4b30ee" style=3D"padding:0px;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+le8Hd79abb4a-2c5b-4add-b05e-995c41bf4aee" style=3D"background-color: #fffff=
+f;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside1" style=3D"padding: 30px 40px 30px 4=
+0px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 294px;float: right;" width=3D"294">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"em_main_table" style=3D"width: 294px; " width=3D"294">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_main_table mktoText" id=3D"Module8HImageRi=
+ght17f8ec50-5233-4e21-ba53-3fd1bbcc883b" style=3D"color: #1a1a1a; word-brea=
+k: break-word;" valign=3D"top" width=3D"100%"><div class=3D"mktoImg" id=3D"=
+Module8BImage4f484e7f-585a-4270-8fc1-0de17801fbf5" mktoname=3D"Module 8B Im=
+age" width=3D"100%" mktolockimgsize=3D"false" mktolockimgstyle=3D"true"><a =
+href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mr4srjaYY0bIWf9L=
+NOOECK-gIXbQ1CPW9GnEr03ZfJKaFiEeVM7rkWU4xy3d-pDmTko=3D" ><img src=3D"https:=
+//info.nvidia.com/rs/nvidia/images/sim-m1-1026-enterprise-newsletter.jpg" w=
+idth=3D"294" height=3D"166" class=3D"image-70-percent" style=3D"margin: 0; =
+padding: 0; display: block; border: 0px; outline: none; max-width: 100%; he=
+ight:auto;"></a></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 287px; float: left;" width=3D"287">=20
+<tbody>=20
+<tr>=20
+<td>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 287px; table-layout:fixed; float:right=
+;" width=3D"287">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText em_top1 h4" dir=3D"ltr=
+" id=3D"Module8HTitle08804c3a-ed2d-4440-9554-899adc7a22fd" style=3D"color: =
+#000000; word-break: break-word; font-family: 'NVIDIAsans', Arial, Helvetic=
+a, Sans-Serif; font-size: 18px;mso-line-height-rule:exactly; line-height: 1=
+25%;font-weight:700;">Astra in Simulation With NVIDIA Omniverse Libraries</=
+td>=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Mod=
+ule8HCopyBlock7b324ff3-9bfa-42f1-bb96-ad3490a46b1c" style=3D"color:#1a1a1a;=
+ font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 14px; =
+mso-line-height-rule:exactly; line-height: 1.68; mso-line-height-alt: 125%;=
+  word-break: break-word;">A rolling look at what developers are building w=
+ith OpenAI GPT&#8209;6 Astra and NVIDIA Omniverse&trade; libraries.<br><br>=
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mr=
+4srjaYY0bIWf9LNOOECK-gIXbQ1CPW9GnEr03ZfJKaFiEeVM7rkWU4xy3d-pDmTko=3D"  targ=
+et=3D"_blank" >Read Blog <span style=3D"color: #76b900;" class=3D"greenlink=
+">=E2=9D=AF</span></a><br></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Divi=
+derGreyLinef6eeff02-6c4b-4456-8564-692054c91846" style=3D"background-color:=
+ #ffffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside" style=3D"padding: 5px 40px 5px 40px=
+;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr align=3D"center">=20
+<td height=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:1p=
+x solid #aaaaaa; font-size:0px; mso-line-height-rule:exactly; line-height: =
+0px;"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+leBlankd633bc85-05fe-4070-9933-8765e2375ce0" style=3D"background-color: #ff=
+ffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=20
+<table>=20
+<tbody>=20
+<tr>=20
+<td class=3D"mktoText" dir=3D"ltr" id=3D"BlankModule180ad92d-f436-4fda-bf23=
+-893b71ddda24" style=3D"padding:0px;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"MFGT=
+itleOnly4db12c97-87bd-4bca-ab32-6a2240398517" style=3D"background-color: #f=
+fffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside_stack" style=3D"padding: 30px 40px 1=
+5px 40px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" class=3D"h2 em_cent" style=3D"color: #000000; word-break=
+: break-word; font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font=
+-size: 24px; mso-line-height-rule:exactly; line-height: 125%; font-weight: =
+bold;"><span class=3D" h2 mktoText em_cent em_font" dir=3D"ltr" id=3D"Modul=
+e1FullWidthTextTitle5ddf8afe-dbf7-4827-a7b7-f75ab83ef8ff">Latest News and R=
+esources</span></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+leBlank9ea1f61d-0652-4152-8551-d33eaf06d46a" style=3D"background-color: #ff=
+ffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=20
+<table>=20
+<tbody>=20
+<tr>=20
+<td class=3D"mktoText" dir=3D"ltr" id=3D"BlankModuleb8402b91-8357-4fac-87d6=
+-9378f2ee5c15" style=3D"padding:0px;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+le9H2Column2ImagesNoBtnasTextcbb8f754-faaf-4371-8933-512e7681a9cf" style=3D=
+"background-color: #ffffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside" style=3D"padding: 15px 40px 15px 40=
+px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px; float:left;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"em_main_table" style=3D"width: 290px; " width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_main_table mktoText" id=3D"Module9HImageLe=
+ft76ee062d-bd1b-469d-8406-4144e3bd76f2" style=3D"color: #1a1a1a; word-break=
+: break-word;" valign=3D"top" width=3D"100%"><div class=3D"mktoImg" id=3D"M=
+odule8BImage4f484e7f-585a-4270-8fc1-0de17801fbf5" mktoname=3D"Module 8B Ima=
+ge" width=3D"100%" mktolockimgsize=3D"false" mktolockimgstyle=3D"true"><a h=
+ref=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mtzCtGFvAP2d7P8cU=
+Ja8z0izdpFQ0xXWdLU_7bL30QdBPpv8jkjMcuRMU6gH66OpCLk=3D" ><img src=3D"https:/=
+/info.nvidia.com/rs/nvidia/images/aec-m1-1026-enterprise-newsletter.jpg" wi=
+dth=3D"294" height=3D"166" class=3D"image-70-percent" style=3D"margin: 0; p=
+adding: 0; display: block; border: 0px; outline: none; max-width: 100%; hei=
+ght:auto;"></a></td>=20
+</tr>=20
+<tr>=20
+<td>=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td>=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td class=3D"em_spc_16" height=3D"16" style=3D"mso-line-height-rule:exactly=
+; line-height:  16px; font-size: 14px;"><img alt=3D" " border=3D"0" height=
+=3D"1" src=3D"https://info.nvidia.com/rs/156-OFN-742/images/spacer.gif" sty=
+le=3D"display: block;" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent em_top1 mktoText h4" dir=3D"ltr=
+" id=3D"Module9HTitleLeftdbb3837f-0177-4730-ba20-1d73f42a22f4" style=3D"col=
+or: #000000; word-break: break-word; font-family: 'NVIDIAsans', Arial, Helv=
+etica, Sans-Serif; font-size: 18px;mso-line-height-rule:exactly; line-heigh=
+t: 125%;font-weight:700;">Engineer the Next Generation of AI Factories</td>=
+=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Mod=
+ule9HCopyBlockLeft6135331b-7544-4b68-88f1-ccf79effb729" style=3D"color:#1a1=
+a1a; font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 14=
+px; mso-line-height-rule:exactly; line-height: 1.68; mso-line-height-alt: 1=
+25%;  word-break: break-word;">Watch Schneider Electric and NVIDIA&#39;s GT=
+C Berlin session on demand to learn about engineering AI factories, from el=
+ectrical grids to computing infrastructure.<br><br><a class=3D"chevron" sty=
+le=3D"text-decoration: none; color: #1a1a1a; font-weight: bold;" href=3D "h=
+ttps://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mtzCtGFvAP2d7P8cUJa8z0izdp=
+FQ0xXWdLU_7bL30QdBPpv8jkjMcuRMU6gH66OpCLk=3D"  target=3D"_blank" >Watch On =
+Demand <span style=3D"color: #76b900;" class=3D"greenlink">=E2=9D=AF</span>=
+</a><br></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px; float:right;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"em_main_table" style=3D"width: 290px; " width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_main_table mktoText em_top" id=3D"Module9H=
+ImageRight0dc9ec8d-fd54-4b1a-95ec-2925405618f9" style=3D"color: #1a1a1a; wo=
+rd-break: break-word;" valign=3D"top" width=3D"100%"><div class=3D"mktoImg"=
+ id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801fbf5" mktoname=3D"Modul=
+e 8B Image" width=3D"100%" mktolockimgsize=3D"false" mktolockimgstyle=3D"tr=
+ue"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mZ0K2Ky0b=
+uZblxLt6bpmshkFFf9_5-hg7Br0Vhqc3F7iPL-1CF8lcolbMIpZFEmpmKg=3D" ><img src=3D=
+"https://info.nvidia.com/rs/nvidia/images/aec-m2-1026-enterprise-newsletter=
+.jpg" width=3D"294" height=3D"166" class=3D"image-70-percent" style=3D"marg=
+in: 0; padding: 0; display: block; border: 0px; outline: none; max-width: 1=
+00%; height:auto;"></a></td>=20
+</tr>=20
+<tr>=20
+<td>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td class=3D"em_spc_16" height=3D"16" style=3D"mso-line-height-rule:exactly=
+; line-height:  16px; font-size: 14px;"><img alt=3D" " border=3D"0" height=
+=3D"1" src=3D"https://info.nvidia.com/rs/156-OFN-742/images/spacer.gif" sty=
+le=3D"display: block;" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent em_top1 mktoText h4" dir=3D"ltr=
+" id=3D"Module9HTitleRightb0c2e5ed-cd51-4504-87f1-3e2f4378ee91" style=3D"co=
+lor: #000000; word-break: break-word; font-family: 'NVIDIAsans', Arial, Hel=
+vetica, Sans-Serif; font-size: 18px;mso-line-height-rule:exactly; line-heig=
+ht: 125%;font-weight:700;">Prepare 3D Worlds for Reliable Simulation</td>=
+=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Mod=
+ule9HCopyBlockRightc49432f4-2a5b-4100-8824-bc8402a8c9aa" style=3D"color:#1a=
+1a1a; font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 1=
+4px; mso-line-height-rule:exactly; line-height: 1.68; mso-line-height-alt: =
+125%;  word-break: break-word;">Learn how SimReady and OpenUSD assets bring=
+ semantics, scale, materials, and physics into 3D worlds prepared for simul=
+ation.<br><br><a class=3D"chevron" style=3D"text-decoration: none; color: #=
+1a1a1a; font-weight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03=
+NDIAAAGlLZA4mZ0K2Ky0buZblxLt6bpmshkFFf9_5-hg7Br0Vhqc3F7iPL-1CF8lcolbMIpZFEm=
+pmKg=3D"  target=3D"_blank" >Watch Now <span style=3D"color: #76b900;" clas=
+s=3D"greenlink">=E2=9D=AF</span></a><br></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+leBlank078042e3-b6b2-4c64-9a66-d39db08045dc" style=3D"background-color: #ff=
+ffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=20
+<table>=20
+<tbody>=20
+<tr>=20
+<td class=3D"mktoText" dir=3D"ltr" id=3D"BlankModulebf1c962e-c59e-46b9-a980=
+-b3d3e8584219" style=3D"padding:0px;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+le9H2Column2ImagesNoBtnasText4815528b-94e7-4d5f-b147-9af351f9938e" style=3D=
+"background-color: #ffffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside" style=3D"padding: 15px 40px 15px 40=
+px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px; float:left;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"em_main_table" style=3D"width: 290px; " width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_main_table mktoText" id=3D"Module9HImageLe=
+ft133d9221-51b0-438a-8190-9afb82e5fb3a" style=3D"color: #1a1a1a; word-break=
+: break-word;" valign=3D"top" width=3D"100%"><div class=3D"mktoImg" id=3D"M=
+odule8BImage4f484e7f-585a-4270-8fc1-0de17801fbf5" mktoname=3D"Module 8B Ima=
+ge" width=3D"100%" mktolockimgsize=3D"false" mktolockimgstyle=3D"true"><a h=
+ref=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mfvqsgCDfbqWm-YiY=
+j0Ophd_6XdJrePLmFRse7uEQgwTX8dyBV3zr6VB58EbcuqM_qw=3D" target=3D"_blank" ><=
+img src=3D"https://info.nvidia.com/rs/nvidia/images/agtp-m1-1026-enterprise=
+-newsletter.png" width=3D"294" height=3D"166" class=3D"image-70-percent" st=
+yle=3D"margin: 0; padding: 0; display: block; border: 0px; outline: none; m=
+ax-width: 100%; height:auto;"></a></td>=20
+</tr>=20
+<tr>=20
+<td>=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td>=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td class=3D"em_spc_16" height=3D"16" style=3D"mso-line-height-rule:exactly=
+; line-height:  16px; font-size: 14px;"><img alt=3D" " border=3D"0" height=
+=3D"1" src=3D"https://info.nvidia.com/rs/156-OFN-742/images/spacer.gif" sty=
+le=3D"display: block;" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent em_top1 mktoText h4" dir=3D"ltr=
+" id=3D"Module9HTitleLeft081b5638-0b84-40e6-9e6a-7381a2fe3208" style=3D"col=
+or: #000000; word-break: break-word; font-family: 'NVIDIAsans', Arial, Helv=
+etica, Sans-Serif; font-size: 18px;mso-line-height-rule:exactly; line-heigh=
+t: 125%;font-weight:700;">Fine&#8209;Tuning NVIDIA Nemotron for Saudi Arabi=
+c Dialects, With a Path to Other Languages</td>=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Mod=
+ule9HCopyBlockLeftcc1c98c1-725f-41ba-b0a0-bbe0cd7b4fa4" style=3D"color:#1a1=
+a1a; font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 14=
+px; mso-line-height-rule:exactly; line-height: 1.68; mso-line-height-alt: 1=
+25%;  word-break: break-word;">See how fine&#8209;tuning NVIDIA Nemotron&tr=
+ade; 3.5 ASR cut word error rate on Najdi and Hijazi Saudi Arabic from 55% =
+to 30%, and learn how to adapt it for other dialects and languages.<br><br>=
+<a class=3D"chevron" style=3D"text-decoration: none; color: #1a1a1a; font-w=
+eight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mf=
+vqsgCDfbqWm-YiYj0Ophd_6XdJrePLmFRse7uEQgwTX8dyBV3zr6VB58EbcuqM_qw=3D" targe=
+t=3D"_blank" >Read Blog <span style=3D"color: #76b900;" class=3D"greenlink"=
+>=E2=9D=AF</span></a><br></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px; float:right;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"em_main_table" style=3D"width: 290px; " width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_main_table mktoText em_top" id=3D"Module9H=
+ImageRightbc963beb-0245-4969-9668-f43f21ffb0b3" style=3D"color: #1a1a1a; wo=
+rd-break: break-word;" valign=3D"top" width=3D"100%"><div class=3D"mktoImg"=
+ id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801fbf5" mktoname=3D"Modul=
+e 8B Image" width=3D"100%" mktolockimgsize=3D"false" mktolockimgstyle=3D"tr=
+ue"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mmdK4koFS=
+s71QfY5q3pBsr1WjRTZOE7c4pKvVuJiNDzWK61q2jm3m1hzdmCHSeYOxb8=3D" target=3D"_b=
+lank" ><img src=3D"https://info.nvidia.com/rs/nvidia/images/agtp-m2-1026-en=
+terprise-newsletter.png" width=3D"294" height=3D"166" class=3D"image-70-per=
+cent" style=3D"margin: 0; padding: 0; display: block; border: 0px; outline:=
+ none; max-width: 100%; height:auto;"></a></td>=20
+</tr>=20
+<tr>=20
+<td>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td class=3D"em_spc_16" height=3D"16" style=3D"mso-line-height-rule:exactly=
+; line-height:  16px; font-size: 14px;"><img alt=3D" " border=3D"0" height=
+=3D"1" src=3D"https://info.nvidia.com/rs/156-OFN-742/images/spacer.gif" sty=
+le=3D"display: block;" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent em_top1 mktoText h4" dir=3D"ltr=
+" id=3D"Module9HTitleRight13b7594e-c5d0-4123-a76f-8e13f57f8b46" style=3D"co=
+lor: #000000; word-break: break-word; font-family: 'NVIDIAsans', Arial, Hel=
+vetica, Sans-Serif; font-size: 18px;mso-line-height-rule:exactly; line-heig=
+ht: 125%;font-weight:700;">Join the Nebius AI Builder Program</td>=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Mod=
+ule9HCopyBlockRight83b428f6-034f-481a-b54c-a837d41a9e50" style=3D"color:#1a=
+1a1a; font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 1=
+4px; mso-line-height-rule:exactly; line-height: 1.68; mso-line-height-alt: =
+125%;  word-break: break-word;">Build with open models in the free Nebius A=
+I Builder Program. Get credits, runnable examples, and expert office hours,=
+ plus a hands&#8209;on agentic AI course from Nebius Academy developed with=
+ NVIDIA.<br><br><a class=3D"chevron" style=3D"text-decoration: none; color:=
+ #1a1a1a; font-weight: bold;" href=3D "https://go.nvidianews.com/MTU2LU9GTi=
+03NDIAAAGlLZA4mmdK4koFSs71QfY5q3pBsr1WjRTZOE7c4pKvVuJiNDzWK61q2jm3m1hzdmCHS=
+eYOxb8=3D" target=3D"_blank" >Learn More <span style=3D"color: #76b900;" cl=
+ass=3D"greenlink">=E2=9D=AF</span></a><br></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+leBlankaf457d05-5aff-4cf1-80a6-4872eafa6c38" style=3D"background-color: #ff=
+ffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=20
+<table>=20
+<tbody>=20
+<tr>=20
+<td class=3D"mktoText" dir=3D"ltr" id=3D"BlankModule37f32265-8406-4371-b5ad=
+-86905ad994eb" style=3D"padding:0px;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+le9H2Column2ImagesNoBtnasTexte8b6769e-fd90-437e-ab6b-3d253a2ad628" style=3D=
+"background-color: #ffffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside" style=3D"padding: 15px 40px 30px 40=
+px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px; float:left;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"em_main_table" style=3D"width: 290px; " width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_main_table mktoText" id=3D"Module9HImageLe=
+ft7fbbeb6b-cc4a-47a7-b853-67080baa013c" style=3D"color: #1a1a1a; word-break=
+: break-word;" valign=3D"top" width=3D"100%"><div class=3D"mktoImg" id=3D"M=
+odule8BImage4f484e7f-585a-4270-8fc1-0de17801fbf5" mktoname=3D"Module 8B Ima=
+ge" width=3D"100%" mktolockimgsize=3D"false" mktolockimgstyle=3D"true"><a h=
+ref=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mq1qi-rUmWz8o0au_=
+LqVpz3ARFvnk7ZuYiLPMTDhFAxIQI7mDqWRanlP6CVUqufNxzw=3D" target=3D"_blank" ><=
+img src=3D"https://info.nvidia.com/rs/nvidia/images/agtp-m3-1026-enterprise=
+-newsletter.png" width=3D"294" height=3D"166" class=3D"image-70-percent" st=
+yle=3D"margin: 0; padding: 0; display: block; border: 0px; outline: none; m=
+ax-width: 100%; height:auto;"></a></td>=20
+</tr>=20
+<tr>=20
+<td>=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td>=20
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td class=3D"em_spc_16" height=3D"16" style=3D"mso-line-height-rule:exactly=
+; line-height:  16px; font-size: 14px;"><img alt=3D" " border=3D"0" height=
+=3D"1" src=3D"https://info.nvidia.com/rs/156-OFN-742/images/spacer.gif" sty=
+le=3D"display: block;" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent em_top1 mktoText h4" dir=3D"ltr=
+" id=3D"Module9HTitleLefta4679739-106f-405a-a8a1-a710c4a0a865" style=3D"col=
+or: #000000; word-break: break-word; font-family: 'NVIDIAsans', Arial, Helv=
+etica, Sans-Serif; font-size: 18px;mso-line-height-rule:exactly; line-heigh=
+t: 125%;font-weight:700;">New From NVIDIA Training: Open Source Courses</td=
+>=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Mod=
+ule9HCopyBlockLeft7d329b3b-8385-443b-99ef-cd5df752a9b0" style=3D"color:#1a1=
+a1a; font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 14=
+px; mso-line-height-rule:exactly; line-height: 1.68; mso-line-height-alt: 1=
+25%;  word-break: break-word;">Explore complete, freely available courses i=
+n AI and accelerated computing, with open source materials you can use, mod=
+ify, and adapt for self&#8209;study, classroom instruction, team training, =
+or developer communities.<br><br><a class=3D"chevron" style=3D"text-decorat=
+ion: none; color: #1a1a1a; font-weight: bold;" href=3D "https://go.nvidiane=
+ws.com/MTU2LU9GTi03NDIAAAGlLZA4mq1qi-rUmWz8o0au_LqVpz3ARFvnk7ZuYiLPMTDhFAxI=
+QI7mDqWRanlP6CVUqufNxzw=3D" target=3D"_blank" >Explore Open Source Courses =
+<span style=3D"color: #76b900;" class=3D"greenlink">=E2=9D=AF</span></a><br=
+></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px; float:right;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"em_main_table" style=3D"width: 290px; " width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_main_table mktoText em_top" id=3D"Module9H=
+ImageRight7f699ebc-35a6-4d81-9b87-5de4bb60f08b" style=3D"color: #1a1a1a; wo=
+rd-break: break-word;" valign=3D"top" width=3D"100%"><div class=3D"mktoImg"=
+ id=3D"Module8BImage4f484e7f-585a-4270-8fc1-0de17801fbf5" mktoname=3D"Modul=
+e 8B Image" width=3D"100%" mktolockimgsize=3D"false" mktolockimgstyle=3D"tr=
+ue"><a href=3D "https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4muDZINxj9=
+r9A0NTGtO_5lhYIy9v8aaDvQ3556VrBMIT7j5ix8wpF34tEWurfRxPhIc8=3D" target=3D"_b=
+lank" ><img src=3D"https://info.nvidia.com/rs/nvidia/images/agtp-m4-1026-en=
+terprise-newsletter.jpg" width=3D"294" height=3D"166" class=3D"image-70-per=
+cent" style=3D"margin: 0; padding: 0; display: block; border: 0px; outline:=
+ none; max-width: 100%; height:auto;"></a></td>=20
+</tr>=20
+<tr>=20
+<td>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td>=20
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"em_main_table" style=3D"width: 290px;" width=3D"290">=20
+<tbody>=20
+<tr>=20
+<td class=3D"em_spc_16" height=3D"16" style=3D"mso-line-height-rule:exactly=
+; line-height:  16px; font-size: 14px;"><img alt=3D" " border=3D"0" height=
+=3D"1" src=3D"https://info.nvidia.com/rs/156-OFN-742/images/spacer.gif" sty=
+le=3D"display: block;" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent em_top1 mktoText h4" dir=3D"ltr=
+" id=3D"Module9HTitleRight462988e6-0269-432d-a3ab-a92de0c78ddb" style=3D"co=
+lor: #000000; word-break: break-word; font-family: 'NVIDIAsans', Arial, Hel=
+vetica, Sans-Serif; font-size: 18px;mso-line-height-rule:exactly; line-heig=
+ht: 125%;font-weight:700;">NVIDIA RTX Spark Is Here</td>=20
+</tr>=20
+<tr>=20
+<td height=3D"18" style=3D"mso-line-height-rule:exactly; line-height:  18px=
+; font-size: 18px;"><img alt=3D" " border=3D"0" height=3D"1" src=3D"https:/=
+/info.nvidia.com/rs/156-OFN-742/images/spacer.gif" style=3D"display: block;=
+" width=3D"1"></td>=20
+</tr>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Mod=
+ule9HCopyBlockRightde59df71-0c87-4058-9816-fb73800bc37b" style=3D"color:#1a=
+1a1a; font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 1=
+4px; mso-line-height-rule:exactly; line-height: 1.68; mso-line-height-alt: =
+125%;  word-break: break-word;">Build AI locally, bring your creative ideas=
+ to life, and take your favorite games along with NVIDIA RTX Spark&trade;. =
+A new beginning for Windows PCs.<br><br><a class=3D"chevron" style=3D"text-=
+decoration: none; color: #1a1a1a; font-weight: bold;" href=3D "https://go.n=
+vidianews.com/MTU2LU9GTi03NDIAAAGlLZA4muDZINxj9r9A0NTGtO_5lhYIy9v8aaDvQ3556=
+VrBMIT7j5ix8wpF34tEWurfRxPhIc8=3D" target=3D"_blank" >Explore Laptops <span=
+ style=3D"color: #76b900;" class=3D"greenlink">=E2=9D=AF</span></a><br></td=
+>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+leBlank94479475-b056-4711-afe0-e1b95e672468" style=3D"background-color: #ff=
+ffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=20
+<table>=20
+<tbody>=20
+<tr>=20
+<td class=3D"mktoText" dir=3D"ltr" id=3D"BlankModulee0e26d9f-11f9-43bd-9bdb=
+-216b11c61fcc" style=3D"padding:0px;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Mobi=
+leDividerGreyLineb70bccc8-6583-4461-a56e-a45f74c77c02" style=3D"background-=
+color: #ffffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside_divider" style=3D"padding: 2px 40px =
+2px 40px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr align=3D"center">=20
+<td height=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:1p=
+x solid #ffffff; font-size:0px; mso-line-height-rule:exactly; line-height: =
+0px;display: block;" class=3D"darkLogoWrapper"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#333333" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+le11Bca989491-df79-4d01-b7e7-9b53d7b2d72c" style=3D"background-color: #3333=
+33;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#333333" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside1" style=3D"padding: 15px 40px 15px 4=
+0px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"M=
+odule11BCopyBlock04b250e2-e851-4903-a6e1-7be04302c4d7" style=3D"color: #FFF=
+FFF; word-break: break-word; font-family: 'NVIDIAsans', Arial, Helvetica, S=
+ans-Serif; font-size: 18px; mso-line-height-rule:exactly; line-height: 1.68=
+; mso-line-height-alt: 100%;"><a class=3D"chevron" style=3D"text-decoration=
+: none; color: #ffffff; font-weight: bold; font-size: 18px;" href=3D "https=
+://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4m-Hj7xBAViNxJ8qs6zBPJW4eFkH6Zy=
+v0_79jQA6N4Ol0bue6Fm5EwtZiIucAsteE-D0=3D" target=3D"_blank" >Simplify the d=
+eployment of generative AI with NVIDIA NIM. Try Now <span style=3D"color: #=
+76b900;" class=3D"greenlink">=E2=9D=AF</span></a></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Mobi=
+leDividerGreyLine2667cb31-6f64-446c-80fc-9130dbcb404a" style=3D"background-=
+color: #ffffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside_divider" style=3D"padding: 2px 40px =
+2px 40px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr align=3D"center">=20
+<td height=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:1p=
+x solid #ffffff; font-size:0px; mso-line-height-rule:exactly; line-height: =
+0px;display: block;" class=3D"darkLogoWrapper"></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#FFFFFF" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Footer278e7ef5-2=
+0f0-4bb4-8c64-9db642ecb125" style=3D"width:680px; min-width:680px;" width=
+=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside" style=3D"padding: 30px 40px 10px 40=
+px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" valign=3D"top">=20
+<!--snippet-->=20
+<div class=3D"mktoSnippet" id=3D"FooterLogo14af44cb-3c7a-46b7-ada8-26477e54=
+4ee5">
+ <table class=3D"em_wrapper" style=3D"width: 600px;" width=3D"600" cellspac=
+ing=3D"0" cellpadding=3D"0" border=3D"0" align=3D"center">
+<tbody>
+<tr>
+<td class=3D"em_font" style=3D"color: #000; font-family: 'NVIDIAsans', Aria=
+l, Helvetica, Sans-Serif; font-size: 20px; font-weight: bold; line-height: =
+1.25;"><strong>Follow Us</strong></td>
+</tr>
+<tr>
+<td style=3D"line-height: 16px; font-size: 16px;" height=3D"16"><img src=3D=
+"https://info.nvidia.com/rs/156-OFN-742/images/spacer.gif" alt=3D" " style=
+=3D"display: block;" width=3D"1" height=3D"1" border=3D"0" /></td>
+</tr>
+<tr>
+<td valign=3D"top">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0">
+<tbody>
+<tr>
+<td style=3D"color: #ffffff;" align=3D"center"><a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4m1NDq7Y0jlIm709kptiQ-79r=
+DwNwDWEwQGfI2d_E3PGaQI0H7nkc1Lm3bfExB9oDRkg=3D" target=3D"_blank"
+><img src=3D"https://info.nvidia.com/rs/nvidia/images/nv-social_icons-gamin=
+g-fb.png" alt=3D"Facebook" style=3D"max-width: 25px;" vspace=3D"0" hspace=
+=3D"0" border=3D"0" height=3D"25" constrain=3D"true" imagepreview=3D"false"=
+ /></a><a href=3D"#" style=3D"color: #ffffff; text-decoration: none;"></a><=
+/td>
+<td width=3D"10">&nbsp;</td>
+<td style=3D"color: #ffffff;" align=3D"center"><a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mWjhfN6eWXwRy3EYpntAqU-X=
+KhMTvORi8wp9ARfret05SWronTdFihAASmkCBYu3Jx8=3D" target=3D"_blank"
+><img src=3D"https://info.nvidia.com/rs/nvidia/images/nv-social_icons-gamin=
+g-tw.png" alt=3D"Twitter" style=3D"max-width: 25px;" vspace=3D"0" hspace=3D=
+"0" border=3D"0" height=3D"25" constrain=3D"true" imagepreview=3D"false" />=
+</a><a href=3D"#" style=3D"color: #ffffff; text-decoration: none;"></a></td=
+>
+<td width=3D"10">&nbsp;</td>
+<td style=3D"color: #ffffff;" align=3D"center"><a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4maa7kNd9-km935Ip_IF_YXUj=
+_YztU4xfkIuwsh9CSrG-mJA75YZlnTAxO_PmNftomhQ=3D" target=3D"_blank"
+><img src=3D"https://info.nvidia.com/rs/nvidia/images/nv-social_icons-gamin=
+g-yt.png" alt=3D"YouTube" style=3D"max-width: 25px;" vspace=3D"0" hspace=3D=
+"0" border=3D"0" constrain=3D"true" imagepreview=3D"false" width=3D"25" /><=
+/a><a href=3D"#" style=3D"color: #ffffff; text-decoration: none;"></a></td>
+<td width=3D"10">&nbsp;</td>
+<td style=3D"color: #ffffff;" align=3D"center"><a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4maPqp4h3iONK-q_mVT2qLHiO=
+bqBbG2-ulID4rC8gM6GdhGQVF-F3Gh_A_NNmbWa47o0=3D" target=3D"_blank"
+><img src=3D"https://info.nvidia.com/rs/156-OFN-742/images/nv-social_icons-=
+in.png" alt=3D"nv-social_icons-in.png" height=3D"25" constrain=3D"true" ima=
+gepreview=3D"false" /></a><a href=3D"#" style=3D"color: #ffffff; text-decor=
+ation: none;"></a></td>
+<td width=3D"10">&nbsp;</td>
+<td style=3D"color: #ffffff;" align=3D"center"><a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4m8NtHrsT35Vt1xWuOMGhnBEb=
+48Yx3OZHJ4CcC8gZk8czx83YLernWXj4u1o9Dx-D04M=3D" target=3D"_blank"
+><img src=3D"https://info.nvidia.com/rs/nvidia/images/nv-social_icons-gamin=
+g-li.png" alt=3D"LinkedIn" style=3D"max-width: 25px;" vspace=3D"0" hspace=
+=3D"0" border=3D"0" height=3D"25" constrain=3D"true" imagepreview=3D"false"=
+ /></a></td>
+<td width=3D"10">&nbsp;</td>
+<td style=3D"color: #ffffff;" align=3D"center"><a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4matgCQvvk6CmUbIrbjheMrSe=
+2wgSuthZhl3GVybqvYvFL9BKk0xY76VZB7FOLn8cI4U=3D" target=3D"_blank"
+><img src=3D"https://info.nvidia.com/rs/156-OFN-742/images/nvidia_blog_icon=
+_2026.png" alt=3D"NVIDIA Blog" style=3D"max-width: 25px;" vspace=3D"0" hspa=
+ce=3D"0" border=3D"0" height=3D"25" constrain=3D"true" imagepreview=3D"fals=
+e" /></a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td class=3D"em_spc_16" style=3D"line-height: 16px;" height=3D"16"><img src=
+=3D"https://info.nvidia.com/rs/156-OFN-742/images/spacer.gif" alt=3D" " sty=
+le=3D"display: block;" width=3D"1" height=3D"1" border=3D"0" /></td>
+</tr>
+</tbody>
+</table>=20
+</div>=20
+<!--end snippet--> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Foot=
+erCustomDisclaimerText183dcdaa-e04f-4e56-b19c-708e7e693c00" style=3D"backgr=
+ound-color: #ffffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside" style=3D"padding: 15px 40px 15px 40=
+px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Foo=
+terCustomDisclaimerTextCopyBlocka8155739-1fba-419c-95f2-633ce06ba1f1" style=
+=3D"color: #999999; word-break: break-word; font-family: 'NVIDIAsans', Aria=
+l, Helvetica, Sans-Serif; font-size: 12px; mso-line-height-rule:exactly; li=
+ne-height: 125%;">You are receiving this email because you are subscribed t=
+o enterprise emails.</td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Foot=
+erCustomDisclaimerText237776a7-429b-41b2-80fe-342183b292aa" style=3D"backgr=
+ound-color: #ffffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center">=20
+<table align=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"em_main_table" style=3D"" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"center" class=3D"em_aside" style=3D"padding: 15px 40px 30px 40=
+px;" valign=3D"top">=20
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"em_main_ta=
+ble" style=3D"width: 600px;" width=3D"600">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" class=3D"em_font em_cent mktoText" dir=3D"ltr" id=3D"Foo=
+terCustomDisclaimerTextCopyBlock649eda72-2fb1-445f-bac8-905d55dd3415" style=
+=3D"color: #999999; word-break: break-word; font-family: 'NVIDIAsans', Aria=
+l, Helvetica, Sans-Serif; font-size: 12px; mso-line-height-rule:exactly; li=
+ne-height: 125%;">
+<table class=3D"em_wrapper" style=3D"width: 600px;" width=3D"600" cellspaci=
+ng=3D"0" cellpadding=3D"0" border=3D"0" align=3D"center">
+<tbody>
+<tr>
+<td style=3D"font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-=
+size: 12px; color: #999999;"><a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mcRN2_wkADc7y8Q1FkFGJ3j9=
+IpLD6MUAts20v_jG1R4TW0-RsZrca6icLLYvUG20tUk=3D" target=3D"_blank" style=3D"=
+font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 12px; c=
+olor: #999999; text-decoration: none;"
+>Privacy Center</a> |&nbsp;<a  href=3D
+"https://go.nvidianews.com/dc/MTU2LU9GTi03NDIAAAGlLZA4thTvEoZWeUGRXS_PjXDbb=
+yeYj1TtU4AEeMI3AcYd40vxBTZYXnueo8m-t-N05qNRkHM5Jev45xbxe8BnPyecN2Kdql1sjOdS=
+5ucfgEYH4UJbqs0PxEW32PsnZR7MoR3kMSvGx_pmggA0vpWe6IRZGbKo8qQH5JvyYuauuTO8K-5=
+1ah5IbDfIUb3BeptxW1XWb7JQxrGQLRHXWIPciC1RKfxj8Abu5ZzU6oqJ9HR3OgBwPunhZ10w4-=
+6mf5MSlIbxCuOpnqqpVFj9AvyF_nmOxQfGNVmYzfzLYXYRiJPtu8FfOwhOhL687CPsGT6PRBjCC=
+4iz1tqe9erzTDo_rnFp/MTU2LU9GTi03NDIAAAGlLZA4mncg5J9NUwGl8UTjXXOLp6JqCxkF1hn=
+yXS_1OXBubkli1BlB-9dbKJfbdnG_fSf4dh4=3D" target=3D"_blank" style=3D"font-fa=
+mily: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 12px; color: #=
+999999; text-decoration: none;"
+>Manage Preferences</a>&nbsp;| <a href=3D
+"https://go.nvidianews.com/dc/MTU2LU9GTi03NDIAAAGlLZA4tqh9dvgo-D_8eLnXDC5UE=
+0sN1IMTavcifWb5xsv3e88WLwlo4DhGIwiU2m61MWqaR6y-E6s5HqvIkgOInIc0vxqqSwaY4VsC=
+ue5Y_QQa2gu3IJUQyiJK10UiYuoEF7RWB0qqfP30JZgeNap2ckBWYYWG8y-xQEBT95fooZ3Iurn=
+DaIqYMpBqhwsTq0avyE7iFyt2pxNS225majAVLCcNYQOpuMwbNYlitlMniF1hqNG3L4QuvP2i8q=
+BrFBqf-8u-UM79-Gq6ccbuyET1dpA_i3IvCofv6jUCI7iNAn6w8NHja2VXNXwttyJUVgl59sUMn=
+7djVgYcdRXqfLltAj_4/MTU2LU9GTi03NDIAAAGlLZA4mncg5J9NUwGl8UTjXXOLp6JqCxkF1hn=
+yXS_1OXBubkli1BlB-9dbKJfbdnG_fSf4dh4=3D" target=3D"_blank" style=3D"font-fa=
+mily:=20
+'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-size: 12px; color: #999999=
+; text-decoration: none;"
+>Unsubscribe</a> |&nbsp;<a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4mTLr6ZfP5k-eTeKkHNgKKSqQ=
+pNtQ67Yx5dlr0deo9TL7CLxP5B_Z4e_Ke9M9_DvQAdE=3D" target=3D"_blank" style=3D"=
+color: #999999; text-decoration: none;" system=3D"" viewaswebpagelink=3D""
+>Contact Us</a>&nbsp;|&nbsp;<a href=3D"https://go.nvidianews.com/v/MTU2LU9G=
+Ti03NDIAAAGlLZA4mkhIVFuhYL1NCX-UvWDZQdZUfB_kfMWeY4opWhC4gpTockSDgEOI8VrNp0Y=
+Avy0-sR0=3D" target=3D"_blank" style=3D"color: #999999; text-decoration: no=
+ne;" system=3D""=20
+viewaswebpagelink=3D"">View Online</a></td>
+</tr>
+<tr>
+<td style=3D"font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-=
+size: 12px; color: #999999;" height=3D"5"><img src=3D"https://info.nvidia.c=
+om/rs/156-OFN-742/images/spacer.gif" alt=3D" " width=3D"1" height=3D"1" bor=
+der=3D"0" /></td>
+</tr>
+<tr>
+<td span=3D"" style=3D"font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Se=
+rif; font-size: 12px; color: #999999;">&copy; 2026 NVIDIA Corporation.
+ All rights reserved.</td>
+</tr>
+<tr>
+<td style=3D"font-family: 'NVIDIAsans', Arial, Helvetica, Sans-Serif; font-=
+size: 12px; color: #999999;">NVIDIA Corporation, 2788 San Tomas Expressway =
+Santa Clara, CA 95051.</td>
+</tr>
+</tbody>
+</table>
+</td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table>
+<table align=3D"center" bgcolor=3D"#ffffff" dir=3D"ltr" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"em_main_table mktoModule" id=3D"Modu=
+leBlankbfcef26f-01bc-4a56-9a33-0fa9ecb376ba" style=3D"background-color: #ff=
+ffff;width:680px; min-width:680px;" width=3D"680">=20
+<tbody>=20
+<tr>=20
+<td align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=20
+<table>=20
+<tbody>=20
+<tr>=20
+<td class=3D"mktoText" dir=3D"ltr" id=3D"BlankModule0d82e61f-02ca-41af-90ff=
+-7cb23b8510e4" style=3D"padding:0px;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0"><span style=3D"display: none !important;">
+</span></td>=20
+</tr>=20
+</tbody>=20
+</table> </td>=20
+</tr>=20
+</tbody>=20
+</table></td>=20
+</tr>=20
+</tbody>
+</table>  =20
+<a href=3D
+"https://go.nvidianews.com/MTU2LU9GTi03NDIAAAGlLZA4m07NIro2PZ5ADPCsA6CY4IAn=
+qdFeASrQVqK54m86XcW6G--Yo-SEyz4YNaD84I66hyw=3D"
+></a>
+<img src=3D"https://go.nvidianews.com/trk?t=3D1&mid=3DMTU2LU9GTi03NDIAAAGlL=
+ZA4my3XYDubdAd7BCxfsfnIGG7gykfQ_YDkuLn7wDlRZu0PVOFIGl0-s1iplWi-OL7cYNFdgEY2=
+QMYUJPo-1wGZkrtDaOxHBkDeROZK7PVxZn9tA1lfDVTuJhDMNJKMgemTAC-tUJp4nxIR3fBjsC1=
+WB2kzD2fbDxHmJyU" width=3D"1" height=3D"1" style=3D"display:none !important=
+;" alt=3D"" />
+
+<!--This is a comment-->
+</body>
+</html>
+------=_Part_630097_1620184834.1793393658041--
