@@ -30,7 +30,7 @@ ARC-Authentication-Results: i=1; mx.google.com;
 Return-Path: <bounces+21743674-a042-puneet.maravi.cs23=ggits.net@abmail.students.udemy.com>
 Received: from o3612.abmail.students.udemy.com (o3612.abmail.students.udemy.com. [149.72.184.206])
         by mx.google.com with ESMTPS id af79cd13be357-949bb50f4a6si1130054185a.531.2026.11.23.04.15.15
-        for <puneet.maravi.cs23@ggits.net>
+        for <testuser@example.com>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
         Mon, 23 Nov 2026 04:15:15 -0800 (PST)
 Received-SPF: pass (google.com: domain of bounces+21743674-a042-puneet.maravi.cs23=ggits.net@abmail.students.udemy.com designates 149.72.184.206 as permitted sender) client-ip=149.72.184.206;
@@ -89,7 +89,7 @@ X-SG-ID:
  =?us-ascii?Q?i6cPKiyqj7DYNOny9DDqTnfpAyAKQfq=2F4hjxhnM?=
  =?us-ascii?Q?OcnTnb9j10vMzakCzfmRy5GDRvYk1hv0=2FAz7r0z?=
  =?us-ascii?Q?It=2FROSNNIfJzKKzA=3D?=
-To: puneet.maravi.cs23@ggits.net
+To: testuser@example.com
 X-Entity-ID: u001.Akf8bWOMPmyk/zxQlcdHrQ==
 
 --4b23e1896119c4181a1f1cd2fc4b423674ca81b3b8f02cf2fdb1ce3b3f49
