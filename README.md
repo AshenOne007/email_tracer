@@ -3,7 +3,7 @@
 An interactive cybersecurity forensics web application built in Python and Streamlit that analyzes raw `.eml` email files, verifies sender authentication via live DNS lookups, scores spoofing/phishing risk, and maps the email's physical server relay path across the globe.
 
 ## Live Demo
-> **[Live App URL — Coming Right After Step 4]**
+> **[Launch Email Routing Forensics & Threat Tracer](https://email-forensics-tracer.streamlit.app)**
 
 ## Key Features
 * **RFC-Compliant Header Parsing (`src/parser.py`):** Decodes MIME/Base64 headers (`From`, `To`, `Return-Path`, `Subject`, `Date`, `Authentication-Results`) and reconstructs chronological public IP hops (`Origin → Relays → Destination`) by reversing `Received:` headers and filtering out private/loopback IPs.
