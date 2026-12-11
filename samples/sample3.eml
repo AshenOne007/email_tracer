@@ -1,0 +1,25 @@
+Return-Path: <bounce@verify-billing-alert.net>
+Received: from mx-gateway.us-west.net ([198.41.0.4])
+	by mail.target-inbox.local with ESMTPS
+	for <victim@example.com>; Fri, 11 Dec 2026 08:14:22 +0000
+Received: from relay-eu04.transit-mail.org ([193.0.14.129])
+	by mx-gateway.us-west.net with ESMTP;
+	Fri, 11 Dec 2026 08:14:19 +0000
+Received: from srv-node-88.unverified-host.jp ([202.12.27.33])
+	by relay-eu04.transit-mail.org with SMTP;
+	Fri, 11 Dec 2026 08:14:11 +0000
+Authentication-Results: mx.target-inbox.local;
+	spf=fail (sender IP is 202.12.27.33) smtp.mailfrom=verify-billing-alert.net;
+	dkim=fail (signature verification failed) header.d=paypal.com;
+	dmarc=fail (p=REJECT) header.from=paypal.com
+From: "PayPal Security Center" <security@paypal-billing-alert.com>
+To: victim@example.com
+Subject: URGENT: Your account has been suspended - Verify immediately
+Date: Fri, 11 Dec 2026 08:14:10 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+[SYNTHETIC FORENSIC TEST SAMPLE]
+Immediate action required: Unusual login activity was detected on your account.
+Your access has been temporarily suspended. Please verify your password and
+billing details within 24 hours to avoid permanent account closure.
